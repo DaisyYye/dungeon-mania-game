@@ -34,7 +34,7 @@ public class Bomb extends InventoryItem {
 
     @Override
     public void onOverlap(GameMap map, Entity entity) {
-        state.onOverlap(map, entity, this);
+        state.onOverlap(map, entity);
     }
 
     public int getRadius() {
@@ -42,7 +42,7 @@ public class Bomb extends InventoryItem {
     }
 
     public void onPutDown(GameMap map, Position p) {
-        translate(Position.calculatePositionBetween(getPosition(), p));
+        setPosition(Position.translateBy(this.getPosition(), (Position.calculatePositionBetween(getPosition(), p))));
         map.addEntity(this);
         setState(new BombPlacedState(this));
         List<Position> adjPosList = getPosition().getCardinallyAdjacentPositions();

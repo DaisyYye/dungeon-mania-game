@@ -11,6 +11,10 @@ public abstract class BombState {
         this.bomb = bomb;
     }
 
-    public abstract void onOverlap(GameMap map, Entity entity, Bomb bomb);
+    public void onOverlap(GameMap map, Entity entity) {
+    }
 
+    protected Bomb getBomb() {
+        return bomb;
+    }
 }

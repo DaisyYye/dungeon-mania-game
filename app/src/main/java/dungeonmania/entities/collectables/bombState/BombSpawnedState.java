@@ -11,11 +11,11 @@ public class BombSpawnedState extends BombState {
     }
 
     @Override
-    public void onOverlap(GameMap map, Entity entity, Bomb bomb) {
-        if (entity instanceof Player && ((Player) entity).pickUp(bomb)) {
-            bomb.getSubscribers().forEach(s -> s.unsubscribe(bomb));
-            map.destroyEntity(bomb);
-            bomb.setState(new BombInventoryState(bomb));
+    public void onOverlap(GameMap map, Entity entity) {
+        if (entity instanceof Player && ((Player) entity).pickUp(getBomb())) {
+            getBomb().getSubscribers().forEach(s -> s.unsubscribe(getBomb()));
+            map.destroyEntity(getBomb());
+            getBomb().setState(new BombInventoryState(getBomb()));
         }
     }
 }
