@@ -5,7 +5,7 @@ import dungeonmania.map.GameMap;
 import dungeonmania.util.Direction;
 import dungeonmania.util.Position;
 
-public class Boulder extends StaticEntity {
+public class Boulder extends MovableEntity {
     public Boulder(Position position) {
         super(position.asLayer(Entity.CHARACTER_LAYER));
     }
@@ -35,6 +35,7 @@ public class Boulder extends StaticEntity {
         return true;
     }
 
+    //Removed these unusued methods
     // @Override
     // public void onMovedAway(GameMap map, Entity entity) {
     //     return;

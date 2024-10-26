@@ -3,13 +3,15 @@ package dungeonmania.entities.enemies;
 import dungeonmania.Game;
 import dungeonmania.battles.BattleStatistics;
 import dungeonmania.battles.Battleable;
+import dungeonmania.entities.Destroyable;
 import dungeonmania.entities.Entity;
+import dungeonmania.entities.MovableEntity;
 import dungeonmania.entities.Player;
 import dungeonmania.entities.PotionListener;
 import dungeonmania.map.GameMap;
 import dungeonmania.util.Position;
 
-public abstract class Enemy extends Entity implements Battleable {
+public abstract class Enemy extends MovableEntity implements Battleable, Destroyable {
     private BattleStatistics battleStatistics;
 
     public Enemy(Position position, double health, double attack) {
@@ -44,10 +46,11 @@ public abstract class Enemy extends Entity implements Battleable {
             map.getPlayer().removePotionListener((PotionListener) this);
     }
 
-    @Override
-    public void onMovedAway(GameMap map, Entity entity) {
-        return;
-    }
+    // doesnt use
+    // @Override
+    // public void onMovedAway(GameMap map, Entity entity) {
+    //     return;
+    // }
 
     public abstract void move(Game game);
 }

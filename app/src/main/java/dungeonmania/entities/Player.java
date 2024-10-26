@@ -23,7 +23,7 @@ import dungeonmania.map.GameMap;
 import dungeonmania.util.Direction;
 import dungeonmania.util.Position;
 
-public class Player extends StaticEntity implements Battleable {
+public class Player extends MovableEntity implements Battleable {
     public static final double DEFAULT_ATTACK = 5.0;
     public static final double DEFAULT_HEALTH = 5.0;
     private BattleStatistics battleStatistics;
@@ -175,6 +175,7 @@ public class Player extends StaticEntity implements Battleable {
         return origin;
     }
 
+    // Remove unused methods
     // @Override
     // public void onMovedAway(GameMap map, Entity entity) {
     //     return;

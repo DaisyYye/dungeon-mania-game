@@ -8,7 +8,7 @@ import dungeonmania.entities.enemies.ZombieToast;
 import dungeonmania.map.GameMap;
 import dungeonmania.util.Position;
 
-public class Portal extends StaticEntity {
+public class Portal extends MovableEntity {
     private ColorCodedType color;
     private Portal pair;
 
@@ -69,6 +69,7 @@ public class Portal extends StaticEntity {
         }
     }
 
+    //Removed unsued methods
     // @Override
     // public void onMovedAway(GameMap map, Entity entity) {
     //     return;

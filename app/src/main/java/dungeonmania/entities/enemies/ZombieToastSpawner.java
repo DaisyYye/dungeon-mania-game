@@ -1,13 +1,15 @@
 package dungeonmania.entities.enemies;
 
 import dungeonmania.Game;
+import dungeonmania.entities.Destroyable;
 import dungeonmania.entities.Entity;
 import dungeonmania.entities.Interactable;
+import dungeonmania.entities.MovableEntity;
 import dungeonmania.entities.Player;
 import dungeonmania.map.GameMap;
 import dungeonmania.util.Position;
 
-public class ZombieToastSpawner extends Entity implements Interactable {
+public class ZombieToastSpawner extends MovableEntity implements Interactable, Destroyable {
     public static final int DEFAULT_SPAWN_INTERVAL = 0;
 
     public ZombieToastSpawner(Position position, int spawnInterval) {
@@ -34,13 +36,16 @@ public class ZombieToastSpawner extends Entity implements Interactable {
         return Position.isAdjacent(player.getPosition(), getPosition()) && player.hasWeapon();
     }
 
+    //doesnt use
     @Override
     public void onOverlap(GameMap map, Entity entity) {
         return;
     }
+    // cannot create another subclass becuase this enemy entity uses overlap
+    // and zombietoastspawnerdoesnt
 
-    @Override
-    public void onMovedAway(GameMap map, Entity entity) {
-        return;
-    }
+    // @Override
+    // public void onMovedAway(GameMap map, Entity entity) {
+    //     return;
+    // }
 }

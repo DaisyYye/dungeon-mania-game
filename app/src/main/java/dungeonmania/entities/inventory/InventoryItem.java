@@ -2,13 +2,14 @@ package dungeonmania.entities.inventory;
 
 import dungeonmania.battles.BattleStatistics;
 import dungeonmania.entities.Entity;
+import dungeonmania.entities.MovableEntity;
 import dungeonmania.map.GameMap;
 import dungeonmania.util.Position;
 
 /**
  * An item in the inventory
  */
-public abstract class InventoryItem extends Entity {
+public abstract class InventoryItem extends MovableEntity {
     public InventoryItem(Position position) {
         super(position);
     }
@@ -21,15 +22,16 @@ public abstract class InventoryItem extends Entity {
     @Override
     public abstract void onOverlap(GameMap map, Entity entity);
 
-    @Override
-    public void onMovedAway(GameMap map, Entity entity) {
-        return;
-    }
+    //Doesnt use methods
+    // @Override
+    // public void onMovedAway(GameMap map, Entity entity) {
+    //     return;
+    // }
 
-    @Override
-    public void onDestroy(GameMap gameMap) {
-        return;
-    }
+    // @Override
+    // public void onDestroy(GameMap gameMap) {
+    //     return;
+    // }
 
     public abstract BattleStatistics applyBuff(BattleStatistics origin);
 

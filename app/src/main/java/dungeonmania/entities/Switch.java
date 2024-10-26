@@ -7,7 +7,7 @@ import dungeonmania.entities.collectables.Bomb;
 import dungeonmania.map.GameMap;
 import dungeonmania.util.Position;
 
-public class Switch extends Entity {
+public class Switch extends MovableEntity {
     private boolean activated;
     private List<Bomb> bombs = new ArrayList<>();
 
@@ -55,7 +55,8 @@ public class Switch extends Entity {
         }
     }
 
-    @Override
+    //Switch class is the only one that uses onMovedAway function
+    // @Override // remove Override
     public void onMovedAway(GameMap map, Entity entity) {
         if (entity instanceof Boulder) {
             activated = false;

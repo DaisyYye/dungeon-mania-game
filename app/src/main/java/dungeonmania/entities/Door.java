@@ -7,7 +7,7 @@ import dungeonmania.entities.enemies.Spider;
 import dungeonmania.entities.inventory.Inventory;
 import dungeonmania.util.Position;
 
-public class Door extends StaticEntity {
+public class Door extends MovableEntity {
     private boolean open = false;
     private int number;
 
@@ -54,6 +54,7 @@ public class Door extends StaticEntity {
         open = true;
     }
 
+    //Remove unused entities
     // @Override
     // public void onMovedAway(GameMap map, Entity entity) {
     //     return;
