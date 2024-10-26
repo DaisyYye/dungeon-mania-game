@@ -1,6 +1,8 @@
 package dungeonmania.entities.inventory;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -8,15 +10,19 @@ import dungeonmania.entities.Entity;
 import dungeonmania.entities.EntityFactory;
 import dungeonmania.entities.Player;
 import dungeonmania.entities.buildables.Bow;
-import dungeonmania.entities.collectables.Arrow;
-import dungeonmania.entities.collectables.Key;
 import dungeonmania.entities.collectables.Sword;
-import dungeonmania.entities.collectables.Treasure;
 import dungeonmania.entities.collectables.Useable;
-import dungeonmania.entities.collectables.Wood;
+import dungeonmania.entities.inventory.itemBuilder.BowBuilder;
+import dungeonmania.entities.inventory.itemBuilder.ItemBuilder;
+import dungeonmania.entities.inventory.itemBuilder.ShieldBuilder;
 
 public class Inventory {
     private List<InventoryItem> items = new ArrayList<>();
+    private List<ItemBuilder> builders = new ArrayList<>();
+
+    public Inventory() {
+        builders = Arrays.asList(new BowBuilder(), new ShieldBuilder());
+    }
 
     public boolean add(InventoryItem item) {
         items.add(item);
@@ -28,49 +34,20 @@ public class Inventory {
     }
 
     public List<String> getBuildables() {
-
-        int wood = count(Wood.class);
-        int arrows = count(Arrow.class);
-        int treasure = count(Treasure.class);
-        int keys = count(Key.class);
-        List<String> result = new ArrayList<>();
-
-        if (wood >= 1 && arrows >= 3) {
-            result.add("bow");
+        List<String> buildables = new ArrayList<>();
+        for (ItemBuilder builder : builders) {
+            if (builder.canBuild(this, false)) {
+                buildables.add(builder.getItemType());
+            }
         }
-        if (wood >= 2 && (treasure >= 1 || keys >= 1)) {
-            result.add("shield");
-        }
-        return result;
+        return buildables;
     }
 
     public InventoryItem checkBuildCriteria(Player p, boolean remove, boolean forceShield, EntityFactory factory) {
-
-        List<Wood> wood = getEntities(Wood.class);
-        List<Arrow> arrows = getEntities(Arrow.class);
-        List<Treasure> treasure = getEntities(Treasure.class);
-        List<Key> keys = getEntities(Key.class);
-
-        if (wood.size() >= 1 && arrows.size() >= 3 && !forceShield) {
-            if (remove) {
-                items.remove(wood.get(0));
-                items.remove(arrows.get(0));
-                items.remove(arrows.get(1));
-                items.remove(arrows.get(2));
+        for (ItemBuilder builder : builders) {
+            if (builder.canBuild(this, forceShield)) {
+                return builder.build(factory, this, remove);
             }
-            return factory.buildBow();
-
-        } else if (wood.size() >= 2 && (treasure.size() >= 1 || keys.size() >= 1)) {
-            if (remove) {
-                items.remove(wood.get(0));
-                items.remove(wood.get(1));
-                if (treasure.size() >= 1) {
-                    items.remove(treasure.get(0));
-                } else {
-                    items.remove(keys.get(0));
-                }
-            }
-            return factory.buildShield();
         }
         return null;
     }
@@ -116,4 +93,18 @@ public class Inventory {
         return weapon;
     }
 
+    public <T extends InventoryItem> boolean removeFirstN(Class<T> itemType, int count) {
+        int removedCount = 0;
+        Iterator<InventoryItem> iterator = items.iterator();
+
+        while (iterator.hasNext() && removedCount < count) {
+            InventoryItem item = iterator.next();
+            if (itemType.isInstance(item)) {
+                iterator.remove();
+                removedCount++;
+            }
+        }
+
+        return removedCount > 0;
+    }
 }
