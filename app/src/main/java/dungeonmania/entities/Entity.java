@@ -46,12 +46,11 @@ public abstract class Entity {
         this.position = Position.translateBy(this.position, offset);
     }
 
-
     public abstract void onOverlap(GameMap map, Entity entity);
 
-    public abstract void onMovedAway(GameMap map, Entity entity);
+    // public abstract void onMovedAway(GameMap map, Entity entity); // remove for static entities
 
-    public abstract void onDestroy(GameMap gameMap);
+    // public abstract void onDestroy(GameMap gameMap);
 
     public Position getPosition() {
         return position;

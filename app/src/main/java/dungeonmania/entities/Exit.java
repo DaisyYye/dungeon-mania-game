@@ -3,7 +3,7 @@ package dungeonmania.entities;
 import dungeonmania.map.GameMap;
 import dungeonmania.util.Position;
 
-public class Exit extends Entity {
+public class Exit extends StaticEntity {
     public Exit(Position position) {
         super(position.asLayer(Entity.ITEM_LAYER));
     }
@@ -18,13 +18,13 @@ public class Exit extends Entity {
         return;
     }
 
-    @Override
-    public void onMovedAway(GameMap map, Entity entity) {
-        return;
-    }
+    // @Override
+    // public void onMovedAway(GameMap map, Entity entity) {
+    //     return;
+    // }
 
-    @Override
-    public void onDestroy(GameMap gameMap) {
-        return;
-    }
+    // @Override
+    // public void onDestroy(GameMap gameMap) {
+    //     return;
+    // }
 }
