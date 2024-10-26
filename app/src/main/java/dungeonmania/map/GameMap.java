@@ -118,11 +118,8 @@ public class GameMap {
     private void triggerMovingAwayEvent(Entity entity) {
         List<Runnable> callbacks = new ArrayList<>();
         getEntities(entity.getPosition()).forEach(e -> {
-            // if (e != entity)
             if (e != entity && e instanceof Switch)
-                callbacks.add(() -> ((Switch) e).onMovedAway(this, entity)); //add casting
-
-            // callbacks.add(() -> (e).onMovedAway(this, entity)); 
+                callbacks.add(() -> ((Switch) e).onMovedAway(this, entity));
         });
         callbacks.forEach(callback -> {
             callback.run();
@@ -132,11 +129,8 @@ public class GameMap {
     private void triggerOverlapEvent(Entity entity) {
         List<Runnable> overlapCallbacks = new ArrayList<>();
         getEntities(entity.getPosition()).forEach(e -> {
-            // if (e != entity) //add casting below
             if (e != entity && e instanceof MovableEntity)
                 overlapCallbacks.add(() -> ((MovableEntity) e).onOverlap(this, entity));
-
-            // overlapCallbacks.add(() -> (e).onOverlap(this, entity));
         });
         overlapCallbacks.forEach(callback -> {
             callback.run();
@@ -226,8 +220,6 @@ public class GameMap {
         if (entity instanceof Destroyable) {
             ((Destroyable) entity).onDestroy(this);
         }
-
-        // (entity).onDestroy(this);
     }
 
     public void addEntity(Entity entity) {

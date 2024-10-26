@@ -55,8 +55,6 @@ public class Switch extends MovableEntity {
         }
     }
 
-    //Switch class is the only one that uses onMovedAway function
-    // @Override // remove Override
     public void onMovedAway(GameMap map, Entity entity) {
         if (entity instanceof Boulder) {
             activated = false;
@@ -66,9 +64,4 @@ public class Switch extends MovableEntity {
     public boolean isActivated() {
         return activated;
     }
-
-    // @Override
-    // public void onDestroy(GameMap gameMap) {
-    //     return;
-    // }
 }

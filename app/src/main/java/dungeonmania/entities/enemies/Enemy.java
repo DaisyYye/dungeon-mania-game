@@ -46,11 +46,5 @@ public abstract class Enemy extends MovableEntity implements Battleable, Destroy
             map.getPlayer().removePotionListener((PotionListener) this);
     }
 
-    // doesnt use
-    // @Override
-    // public void onMovedAway(GameMap map, Entity entity) {
-    //     return;
-    // }
-
     public abstract void move(Game game);
 }

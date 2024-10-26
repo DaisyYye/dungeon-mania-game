@@ -8,11 +8,5 @@ public abstract class MovableEntity extends Entity {
         super(position);
     }
 
-    //Interactive Entities can use these functions
     public abstract void onOverlap(GameMap map, Entity entity);
-
-    // public abstract void onMovedAway(GameMap map, Entity entity);
-
-    // public abstract void onDestroy(GameMap gameMap);
-
 }

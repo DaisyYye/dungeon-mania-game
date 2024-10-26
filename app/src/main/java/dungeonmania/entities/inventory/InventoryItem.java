@@ -22,17 +22,6 @@ public abstract class InventoryItem extends MovableEntity {
     @Override
     public abstract void onOverlap(GameMap map, Entity entity);
 
-    //Doesnt use methods
-    // @Override
-    // public void onMovedAway(GameMap map, Entity entity) {
-    //     return;
-    // }
-
-    // @Override
-    // public void onDestroy(GameMap gameMap) {
-    //     return;
-    // }
-
     public abstract BattleStatistics applyBuff(BattleStatistics origin);
 
     public abstract int getDurability();

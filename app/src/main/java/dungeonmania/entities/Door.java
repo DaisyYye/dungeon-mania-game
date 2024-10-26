@@ -53,15 +53,4 @@ public class Door extends MovableEntity {
     public void open() {
         open = true;
     }
-
-    //Remove unused entities
-    // @Override
-    // public void onMovedAway(GameMap map, Entity entity) {
-    //     return;
-    // }
-
-    // @Override
-    // public void onDestroy(GameMap gameMap) {
-    //     return;
-    // }
 }

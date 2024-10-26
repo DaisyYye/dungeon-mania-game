@@ -175,17 +175,6 @@ public class Player extends MovableEntity implements Battleable {
         return origin;
     }
 
-    // Remove unused methods
-    // @Override
-    // public void onMovedAway(GameMap map, Entity entity) {
-    //     return;
-    // }
-
-    // @Override
-    // public void onDestroy(GameMap gameMap) {
-    //     return;
-    // }
-
     public void registerPotionListener(PotionListener e) {
         potionListeners.add(e);
 
