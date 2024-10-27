@@ -5,7 +5,7 @@ import dungeonmania.entities.Player;
 import dungeonmania.entities.collectables.Bomb;
 import dungeonmania.map.GameMap;
 
-public class BombSpawnedState extends BombState {
+public class BombSpawnedState extends BombState implements OverlapHandler {
     public BombSpawnedState(Bomb bomb) {
         super(bomb);
     }

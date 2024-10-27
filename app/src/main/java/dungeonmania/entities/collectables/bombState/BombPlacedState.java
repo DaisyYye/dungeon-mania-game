@@ -6,4 +6,5 @@ public class BombPlacedState extends BombState {
     public BombPlacedState(Bomb bomb) {
         super(bomb);
     }
+
 }
