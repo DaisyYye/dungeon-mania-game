@@ -77,4 +77,15 @@ public class Bomb extends InventoryItem {
     public int getDurability() {
         return Integer.MAX_VALUE;
     }
+
+    public void activate(GameMap map) {
+        int x = getPosition().getX();
+        int y = getPosition().getY();
+        for (int i = x - getRadius(); i <= x + getRadius(); i++) {
+            for (int j = y - getRadius(); j <= y + getRadius(); j++) {
+                map.destroyEntitiesOnPosition(i, j);
+            }
+        }
+    }
+
 }
