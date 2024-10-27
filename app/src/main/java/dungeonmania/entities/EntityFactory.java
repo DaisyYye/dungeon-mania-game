@@ -122,6 +122,29 @@ public class EntityFactory {
         return new Shield(shieldDurability, shieldDefence);
     }
 
+    public Sword buildSword(Position pos) {
+        double swordAttack = config.optDouble("sword_attack", Sword.DEFAULT_ATTACK);
+        int swordDurability = config.optInt("sword_durability", Sword.DEFAULT_DURABILITY);
+        return new Sword(pos, swordAttack, swordDurability);
+    }
+
+    public Bomb buildBomb(Position pos) {
+        int bombRadius = config.optInt("bomb_radius", Bomb.DEFAULT_RADIUS);
+        return new Bomb(pos, bombRadius);
+    }
+
+    public InvincibilityPotion buildInvincibilityPotion(Position pos) {
+        int invincibilityPotionDuration = config.optInt("invincibility_potion_duration",
+                InvincibilityPotion.DEFAULT_DURATION);
+        return new InvincibilityPotion(pos, invincibilityPotionDuration);
+    }
+
+    public InvisibilityPotion buildInvisibilityPotion(Position pos) {
+        int invisibilityPotionDuration = config.optInt("invisibility_potion_duration",
+                InvisibilityPotion.DEFAULT_DURATION);
+        return new InvisibilityPotion(pos, invisibilityPotionDuration);
+    }
+
     private Entity constructEntity(JSONObject jsonEntity, JSONObject config) {
         Position pos = new Position(jsonEntity.getInt("x"), jsonEntity.getInt("y"));
 
@@ -149,22 +172,15 @@ public class EntityFactory {
         case "arrow":
             return new Arrow(pos);
         case "bomb":
-            int bombRadius = config.optInt("bomb_radius", Bomb.DEFAULT_RADIUS);
-            return new Bomb(pos, bombRadius);
+            return buildBomb(pos);
         case "invisibility_potion":
-            int invisibilityPotionDuration = config.optInt("invisibility_potion_duration",
-                    InvisibilityPotion.DEFAULT_DURATION);
-            return new InvisibilityPotion(pos, invisibilityPotionDuration);
+            return buildInvisibilityPotion(pos);
         case "invincibility_potion":
-            int invincibilityPotionDuration = config.optInt("invincibility_potion_duration",
-                    InvincibilityPotion.DEFAULT_DURATION);
-            return new InvincibilityPotion(pos, invincibilityPotionDuration);
+            return buildInvincibilityPotion(pos);
         case "portal":
             return new Portal(pos, ColorCodedType.valueOf(jsonEntity.getString("colour")));
         case "sword":
-            double swordAttack = config.optDouble("sword_attack", Sword.DEFAULT_ATTACK);
-            int swordDurability = config.optInt("sword_durability", Sword.DEFAULT_DURABILITY);
-            return new Sword(pos, swordAttack, swordDurability);
+            return buildSword(pos);
         case "spider":
             return buildSpider(pos);
         case "door":
