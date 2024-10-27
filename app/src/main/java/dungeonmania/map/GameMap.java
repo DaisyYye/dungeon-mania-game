@@ -108,7 +108,7 @@ public class GameMap {
             return;
         triggerMovingAwayEvent(entity);
         removeNode(entity);
-        entity.translate(direction);
+        entity.setPosition(direction);
         addEntity(entity);
         triggerOverlapEvent(entity);
     }
