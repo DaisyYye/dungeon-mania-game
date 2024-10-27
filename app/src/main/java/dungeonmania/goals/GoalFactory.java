@@ -3,27 +3,53 @@ package dungeonmania.goals;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import dungeonmania.goals.concreteGoals.AndGoal;
+import dungeonmania.goals.concreteGoals.BouldersGoal;
+import dungeonmania.goals.concreteGoals.ExitGoal;
+import dungeonmania.goals.concreteGoals.OrGoal;
+import dungeonmania.goals.concreteGoals.TreasureGoal;
+
 public class GoalFactory {
     public static Goal createGoal(JSONObject jsonGoal, JSONObject config) {
         JSONArray subgoals;
         switch (jsonGoal.getString("goal")) {
         case "AND":
             subgoals = jsonGoal.getJSONArray("subgoals");
-            return new Goal("AND", createGoal(subgoals.getJSONObject(0), config),
+            return createAndGoal(createGoal(subgoals.getJSONObject(0), config),
                     createGoal(subgoals.getJSONObject(1), config));
         case "OR":
             subgoals = jsonGoal.getJSONArray("subgoals");
-            return new Goal("OR", createGoal(subgoals.getJSONObject(0), config),
+            return createOrGoal(createGoal(subgoals.getJSONObject(0), config),
                     createGoal(subgoals.getJSONObject(1), config));
         case "exit":
-            return new Goal("exit");
+            return createExitGoal();
         case "boulders":
-            return new Goal("boulders");
+            return createBouldersGoal();
         case "treasure":
             int treasureGoal = config.optInt("treasure_goal", 1);
-            return new Goal("treasure", treasureGoal);
+            return createTreasureGoal(treasureGoal);
         default:
             return null;
         }
+    }
+
+    public static ExitGoal createExitGoal() {
+        return new ExitGoal();
+    }
+
+    public static BouldersGoal createBouldersGoal() {
+        return new BouldersGoal();
+    }
+
+    public static TreasureGoal createTreasureGoal(int target) {
+        return new TreasureGoal(target);
+    }
+
+    public static AndGoal createAndGoal(Goal goal1, Goal goal2) {
+        return new AndGoal(goal1, goal2);
+    }
+
+    public static OrGoal createOrGoal(Goal goal1, Goal goal2) {
+        return new OrGoal(goal1, goal2);
     }
 }
