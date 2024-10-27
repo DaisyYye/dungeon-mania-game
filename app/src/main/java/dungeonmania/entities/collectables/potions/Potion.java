@@ -3,11 +3,12 @@ package dungeonmania.entities.collectables.potions;
 import dungeonmania.battles.BattleStatistics;
 import dungeonmania.entities.Entity;
 import dungeonmania.entities.Player;
+import dungeonmania.entities.collectables.BattleItems;
 import dungeonmania.entities.inventory.InventoryItem;
 import dungeonmania.map.GameMap;
 import dungeonmania.util.Position;
 
-public abstract class Potion extends InventoryItem {
+public abstract class Potion extends InventoryItem implements BattleItems {
     private int duration;
 
     public Potion(Position position, int duration) {

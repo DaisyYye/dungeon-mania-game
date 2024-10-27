@@ -13,7 +13,7 @@ import dungeonmania.entities.Switch;
 import dungeonmania.entities.inventory.InventoryItem;
 import dungeonmania.map.GameMap;
 
-public class Bomb extends InventoryItem {
+public class Bomb extends InventoryItem implements BattleItems {
     public enum State {
         SPAWNED, INVENTORY, PLACED
     }
