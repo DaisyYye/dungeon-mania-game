@@ -270,6 +270,11 @@ public class GameMap {
         this.player = player;
     }
 
+    public Position getPlayerPosition() {
+        Player player = getPlayer();
+        return player.getPosition();
+    }
+
     public Game getGame() {
         return game;
     }
