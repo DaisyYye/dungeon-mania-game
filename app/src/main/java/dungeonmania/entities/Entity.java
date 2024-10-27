@@ -40,10 +40,6 @@ public abstract class Entity {
         return position;
     }
 
-    public Position getPreviousPosition() {
-        return previousPosition;
-    }
-
     public Position getPreviousDistinctPosition() {
         return previousDistinctPosition;
     }
