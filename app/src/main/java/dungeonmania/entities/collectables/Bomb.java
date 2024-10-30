@@ -10,23 +10,23 @@ import dungeonmania.battles.BattleStatistics;
 import dungeonmania.entities.Entity;
 import dungeonmania.entities.Player;
 import dungeonmania.entities.Switch;
+import dungeonmania.entities.collectables.bombState.BombInventoryState;
+import dungeonmania.entities.collectables.bombState.BombPlacedState;
+import dungeonmania.entities.collectables.bombState.BombSpawnedState;
+import dungeonmania.entities.collectables.bombState.BombState;
 import dungeonmania.entities.inventory.InventoryItem;
 import dungeonmania.map.GameMap;
 
 public class Bomb extends InventoryItem implements BattleItems {
-    public enum State {
-        SPAWNED, INVENTORY, PLACED
-    }
-
     public static final int DEFAULT_RADIUS = 1;
-    private State state;
     private int radius;
+    private BombState state;
 
     private List<Switch> subs = new ArrayList<>();
 
     public Bomb(Position position, int radius) {
         super(position);
-        state = State.SPAWNED;
+        this.state = new BombSpawnedState(this);
         this.radius = radius;
     }
 
@@ -36,15 +36,13 @@ public class Bomb extends InventoryItem implements BattleItems {
 
     @Override
     public void onOverlap(GameMap map, Entity entity) {
-        if (state != State.SPAWNED)
-            return;
-        if (entity instanceof Player) {
-            if (!((Player) entity).pickUp(this))
-                return;
-            subs.stream().forEach(s -> s.unsubscribe(this));
-            map.destroyEntity(this);
+        if (state instanceof BombSpawnedState) {
+            if (entity instanceof Player && ((Player) entity).pickUp(this)) {
+                getSubscribers().forEach(s -> s.unsubscribe(this));
+                map.destroyEntity(this);
+                setState(new BombInventoryState(this));
+            }
         }
-        this.state = State.INVENTORY;
     }
 
     public int getRadius() {
@@ -54,7 +52,7 @@ public class Bomb extends InventoryItem implements BattleItems {
     public void onPutDown(GameMap map, Position p) {
         setPosition(Position.translateBy(this.getPosition(), (Position.calculatePositionBetween(getPosition(), p))));
         map.addEntity(this);
-        this.state = State.PLACED;
+        setState(new BombPlacedState(this));
         List<Position> adjPosList = getPosition().getCardinallyAdjacentPositions();
         adjPosList.stream().forEach(node -> {
             List<Entity> entities = map.getEntities(node).stream().filter(e -> (e instanceof Switch))
@@ -62,10 +60,6 @@ public class Bomb extends InventoryItem implements BattleItems {
             entities.stream().map(Switch.class::cast).forEach(s -> s.subscribe(this, map));
             entities.stream().map(Switch.class::cast).forEach(s -> this.subscribe(s));
         });
-    }
-
-    public State getState() {
-        return state;
     }
 
     @Override
@@ -76,6 +70,14 @@ public class Bomb extends InventoryItem implements BattleItems {
     @Override
     public int getDurability() {
         return Integer.MAX_VALUE;
+    }
+
+    public List<Switch> getSubscribers() {
+        return subs;
+    }
+
+    public void setState(BombState state) {
+        this.state = state;
     }
 
     public void activate(GameMap map) {
