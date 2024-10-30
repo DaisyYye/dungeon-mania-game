@@ -1,7 +1,6 @@
 package dungeonmania.entities.inventory;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -12,16 +11,17 @@ import dungeonmania.entities.Player;
 import dungeonmania.entities.buildables.Bow;
 import dungeonmania.entities.collectables.Sword;
 import dungeonmania.entities.collectables.Useable;
-import dungeonmania.entities.inventory.itemBuilder.BowBuilder;
-import dungeonmania.entities.inventory.itemBuilder.ItemBuilder;
-import dungeonmania.entities.inventory.itemBuilder.ShieldBuilder;
+import dungeonmania.entities.inventory.itemBuilder.BowFactory;
+import dungeonmania.entities.inventory.itemBuilder.BuildItem;
+import dungeonmania.entities.inventory.itemBuilder.ShieldFactory;
 
 public class Inventory {
     private List<InventoryItem> items = new ArrayList<>();
-    private List<ItemBuilder> builders = new ArrayList<>();
+    private List<BuildItem> factories = new ArrayList<>();
 
     public Inventory() {
-        builders = Arrays.asList(new BowBuilder(), new ShieldBuilder());
+        factories.add(new BowFactory());
+        factories.add(new ShieldFactory());
     }
 
     public boolean add(InventoryItem item) {
@@ -35,18 +35,18 @@ public class Inventory {
 
     public List<String> getBuildables() {
         List<String> buildables = new ArrayList<>();
-        for (ItemBuilder builder : builders) {
-            if (builder.canBuild(this, false)) {
-                buildables.add(builder.getItemType());
+        for (BuildItem itemFactory : factories) {
+            if (itemFactory.canBuild(this, false)) {
+                buildables.add(itemFactory.getItemType());
             }
         }
         return buildables;
     }
 
     public InventoryItem checkBuildCriteria(Player p, boolean remove, boolean forceShield, EntityFactory factory) {
-        for (ItemBuilder builder : builders) {
-            if (builder.canBuild(this, forceShield)) {
-                return builder.build(factory, this, remove);
+        for (BuildItem itemFactory : factories) {
+            if (itemFactory.canBuild(this, forceShield)) {
+                return itemFactory.build(factory, this, remove);
             }
         }
         return null;

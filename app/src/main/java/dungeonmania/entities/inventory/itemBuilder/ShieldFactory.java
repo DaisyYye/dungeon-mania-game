@@ -7,7 +7,7 @@ import dungeonmania.entities.collectables.Wood;
 import dungeonmania.entities.inventory.Inventory;
 import dungeonmania.entities.inventory.InventoryItem;
 
-public class ShieldBuilder implements ItemBuilder {
+public class ShieldFactory implements BuildItem {
     private final String itemType = "shield";
 
     @Override

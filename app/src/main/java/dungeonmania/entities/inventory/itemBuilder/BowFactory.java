@@ -6,7 +6,7 @@ import dungeonmania.entities.collectables.Wood;
 import dungeonmania.entities.inventory.Inventory;
 import dungeonmania.entities.inventory.InventoryItem;
 
-public class BowBuilder implements ItemBuilder {
+public class BowFactory implements BuildItem {
     private final String itemType = "bow";
 
     @Override
