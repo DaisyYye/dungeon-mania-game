@@ -8,11 +8,12 @@ import java.util.stream.Collectors;
 
 import dungeonmania.battles.BattleStatistics;
 import dungeonmania.entities.Entity;
+import dungeonmania.entities.Player;
 import dungeonmania.entities.Switch;
+import dungeonmania.entities.collectables.bombState.BombInventoryState;
 import dungeonmania.entities.collectables.bombState.BombPlacedState;
 import dungeonmania.entities.collectables.bombState.BombSpawnedState;
 import dungeonmania.entities.collectables.bombState.BombState;
-import dungeonmania.entities.collectables.bombState.OverlapHandler;
 import dungeonmania.entities.inventory.InventoryItem;
 import dungeonmania.map.GameMap;
 
@@ -35,8 +36,12 @@ public class Bomb extends InventoryItem implements BattleItems {
 
     @Override
     public void onOverlap(GameMap map, Entity entity) {
-        if (state instanceof OverlapHandler) {
-            ((OverlapHandler) state).onOverlap(map, entity);
+        if (state instanceof BombSpawnedState) {
+            if (entity instanceof Player && ((Player) entity).pickUp(this)) {
+                getSubscribers().forEach(s -> s.unsubscribe(this));
+                map.destroyEntity(this);
+                setState(new BombInventoryState(this));
+            }
         }
     }
 
