@@ -30,10 +30,4 @@ public abstract class InventoryItem extends Entity {
     public void onDestroy(GameMap gameMap) {
         return;
     }
-
-    // Move methods into interface
-    // public abstract BattleStatistics applyBuff(BattleStatistics origin);
-
-    // public abstract int getDurability();
-
 }
