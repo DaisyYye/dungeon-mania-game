@@ -16,7 +16,7 @@ import dungeonmania.entities.collectables.bombState.OverlapHandler;
 import dungeonmania.entities.inventory.InventoryItem;
 import dungeonmania.map.GameMap;
 
-public class Bomb extends InventoryItem {
+public class Bomb extends InventoryItem implements BattleItems {
     public static final int DEFAULT_RADIUS = 1;
     private int radius;
     private BombState state;
@@ -74,4 +74,15 @@ public class Bomb extends InventoryItem {
     public void setState(BombState state) {
         this.state = state;
     }
+
+    public void activate(GameMap map) {
+        int x = getPosition().getX();
+        int y = getPosition().getY();
+        for (int i = x - getRadius(); i <= x + getRadius(); i++) {
+            for (int j = y - getRadius(); j <= y + getRadius(); j++) {
+                map.destroyEntitiesOnPosition(i, j);
+            }
+        }
+    }
+
 }
