@@ -1,6 +1,6 @@
 package dungeonmania.entities.inventory;
 
-import dungeonmania.battles.BattleStatistics;
+// import dungeonmania.battles.BattleStatistics;
 import dungeonmania.entities.Entity;
 import dungeonmania.entities.OverlappableEntity;
 import dungeonmania.map.GameMap;
@@ -24,6 +24,6 @@ public abstract class InventoryItem extends OverlappableEntity {
 
     public abstract BattleStatistics applyBuff(BattleStatistics origin);
 
-    public abstract int getDurability();
+    // public abstract int getDurability();
 
 }

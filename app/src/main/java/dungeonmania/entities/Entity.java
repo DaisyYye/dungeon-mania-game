@@ -50,10 +50,6 @@ public abstract class Entity {
         return position;
     }
 
-    public Position getPreviousPosition() {
-        return previousPosition;
-    }
-
     public Position getPreviousDistinctPosition() {
         return previousDistinctPosition;
     }
@@ -65,6 +61,14 @@ public abstract class Entity {
     public void setPosition(Position position) {
         previousPosition = this.position;
         this.position = position;
+        if (!previousPosition.equals(this.position)) {
+            previousDistinctPosition = previousPosition;
+        }
+    }
+
+    public void setPosition(Direction direction) {
+        previousPosition = this.position;
+        this.position = Position.translateBy(this.position, direction);
         if (!previousPosition.equals(this.position)) {
             previousDistinctPosition = previousPosition;
         }

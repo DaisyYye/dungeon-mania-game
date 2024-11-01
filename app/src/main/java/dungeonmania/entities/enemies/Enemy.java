@@ -8,16 +8,22 @@ import dungeonmania.entities.Entity;
 import dungeonmania.entities.OverlappableEntity;
 import dungeonmania.entities.Player;
 import dungeonmania.entities.PotionListener;
+import dungeonmania.entities.enemies.MoveStrategy.MoveStrategy;
 import dungeonmania.map.GameMap;
 import dungeonmania.util.Position;
 
 public abstract class Enemy extends OverlappableEntity implements Battleable, Destroyable {
     private BattleStatistics battleStatistics;
+    private MoveStrategy movementStrategy;
 
     public Enemy(Position position, double health, double attack) {
         super(position.asLayer(Entity.CHARACTER_LAYER));
         battleStatistics = new BattleStatistics(health, attack, 0, BattleStatistics.DEFAULT_DAMAGE_MAGNIFIER,
                 BattleStatistics.DEFAULT_ENEMY_DAMAGE_REDUCER);
+    }
+
+    public void setMovementStrategy(MoveStrategy strategy) {
+        this.movementStrategy = strategy;
     }
 
     @Override
@@ -46,5 +52,15 @@ public abstract class Enemy extends OverlappableEntity implements Battleable, De
             map.getPlayer().removePotionListener((PotionListener) this);
     }
 
-    public abstract void move(Game game);
+    @Override
+    public void onMovedAway(GameMap map, Entity entity) {
+        return;
+    }
+
+    public void move(Game game) {
+        if (movementStrategy != null) {
+            Position nextPos = movementStrategy.getNextPosition(this, game);
+            game.getMap().moveTo(this, nextPos);
+        }
+    }
 }

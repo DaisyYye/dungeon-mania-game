@@ -110,7 +110,7 @@ public class GameMap {
             return;
         triggerMovingAwayEvent(entity);
         removeNode(entity);
-        entity.translate(direction);
+        entity.setPosition(direction);
         addEntity(entity);
         triggerOverlapEvent(entity);
     }
@@ -272,6 +272,11 @@ public class GameMap {
 
     public void setPlayer(Player player) {
         this.player = player;
+    }
+
+    public Position getPlayerPosition() {
+        Player player = getPlayer();
+        return player.getPosition();
     }
 
     public Game getGame() {

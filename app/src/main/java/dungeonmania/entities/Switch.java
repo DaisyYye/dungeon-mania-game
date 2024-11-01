@@ -22,7 +22,7 @@ public class Switch extends OverlappableEntity {
     public void subscribe(Bomb bomb, GameMap map) {
         bombs.add(bomb);
         if (activated) {
-            activateBombs(map);
+            bomb.activate(map);
         }
     }
 
@@ -39,18 +39,8 @@ public class Switch extends OverlappableEntity {
     public void onOverlap(GameMap map, Entity entity) {
         if (entity instanceof Boulder) {
             activated = true;
-            activateBombs(map);
-        }
-    }
-
-    public void activateBombs(GameMap map) {
-        for (Bomb b : bombs) {
-            int x = b.getPosition().getX();
-            int y = b.getPosition().getY();
-            for (int i = x - b.getRadius(); i <= x + b.getRadius(); i++) {
-                for (int j = y - b.getRadius(); j <= y + b.getRadius(); j++) {
-                    map.destroyEntitiesOnPosition(i, j);
-                }
+            for (Bomb b : bombs) {
+                b.activate(map);
             }
         }
     }
