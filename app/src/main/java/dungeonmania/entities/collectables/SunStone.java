@@ -7,7 +7,10 @@ public class SunStone extends Treasure {
         super(position);
     }
 
-    //  cannot be used to bribe mercenaries or assassins
+    @Override
+    public boolean canBeUsedForBribe() {
+        return false;
+    }
 
     // Can also be used interchangeably with treasure or keys when building entities
     // (if the player possesses enough treasure or keys those should be preferred when crafting)

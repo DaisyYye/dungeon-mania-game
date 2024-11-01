@@ -11,6 +11,10 @@ public class Treasure extends InventoryItem {
         super(position);
     }
 
+    public boolean canBeUsedForBribe() {
+        return true;
+    }
+
     @Override
     public void onOverlap(GameMap map, Entity entity) {
         if (entity instanceof Player) {

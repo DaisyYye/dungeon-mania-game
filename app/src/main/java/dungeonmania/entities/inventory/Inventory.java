@@ -9,7 +9,9 @@ import dungeonmania.entities.Entity;
 import dungeonmania.entities.EntityFactory;
 import dungeonmania.entities.Player;
 import dungeonmania.entities.buildables.Bow;
+import dungeonmania.entities.collectables.SunStone;
 import dungeonmania.entities.collectables.Sword;
+import dungeonmania.entities.collectables.Treasure;
 import dungeonmania.entities.collectables.Useable;
 import dungeonmania.entities.inventory.itemBuilder.BowFactory;
 import dungeonmania.entities.inventory.itemBuilder.BuildItem;
@@ -106,5 +108,9 @@ public class Inventory {
         }
 
         return removedCount > 0;
+    }
+
+    public int countUsableTreasures() {
+        return (int) items.stream().filter(item -> item instanceof Treasure && !(item instanceof SunStone)).count();
     }
 }

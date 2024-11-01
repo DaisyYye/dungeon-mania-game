@@ -60,13 +60,15 @@ public class Mercenary extends Enemy implements Interactable, PotionListener {
      * @return
      */
     private boolean canBeBribed(Player player) {
-        return bribeRadius >= 0 && player.countEntityOfType(Treasure.class) >= bribeAmount;
+        return bribeRadius >= 0 && player.countUsableTreasures() >= bribeAmount;
     }
 
     /**
      * bribe the merc
      */
     private void bribe(Player player) {
+        if (!canBeBribed(player))
+            return;
         for (int i = 0; i < bribeAmount; i++) {
             player.use(Treasure.class);
         }
