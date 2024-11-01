@@ -32,8 +32,6 @@ public class Mercenary extends Enemy implements Interactable, PotionListener {
     private boolean isAdjacentToPlayer = false;
     private AlliedMovement alliedMovement;
 
-    // private String movementType = "hostile";
-
     public Mercenary(Position position, double health, double attack, int bribeAmount, int bribeRadius,
             double allyAttack, double allyDefence) {
         super(position, health, attack);
