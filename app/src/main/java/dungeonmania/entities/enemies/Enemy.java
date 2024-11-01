@@ -5,13 +5,13 @@ import dungeonmania.battles.BattleStatistics;
 import dungeonmania.battles.Battleable;
 import dungeonmania.entities.Destroyable;
 import dungeonmania.entities.Entity;
-import dungeonmania.entities.MovableEntity;
+import dungeonmania.entities.OverlappableEntity;
 import dungeonmania.entities.Player;
 import dungeonmania.entities.PotionListener;
 import dungeonmania.map.GameMap;
 import dungeonmania.util.Position;
 
-public abstract class Enemy extends MovableEntity implements Battleable, Destroyable {
+public abstract class Enemy extends OverlappableEntity implements Battleable, Destroyable {
     private BattleStatistics battleStatistics;
 
     public Enemy(Position position, double health, double attack) {

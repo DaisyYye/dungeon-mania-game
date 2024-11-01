@@ -10,7 +10,7 @@ import java.util.stream.Collectors;
 import dungeonmania.Game;
 import dungeonmania.entities.Destroyable;
 import dungeonmania.entities.Entity;
-import dungeonmania.entities.MovableEntity;
+import dungeonmania.entities.OverlappableEntity;
 import dungeonmania.entities.Player;
 import dungeonmania.entities.Portal;
 import dungeonmania.entities.PotionListener;
@@ -129,8 +129,8 @@ public class GameMap {
     private void triggerOverlapEvent(Entity entity) {
         List<Runnable> overlapCallbacks = new ArrayList<>();
         getEntities(entity.getPosition()).forEach(e -> {
-            if (e != entity && e instanceof MovableEntity)
-                overlapCallbacks.add(() -> ((MovableEntity) e).onOverlap(this, entity));
+            if (e != entity && e instanceof OverlappableEntity)
+                overlapCallbacks.add(() -> ((OverlappableEntity) e).onOverlap(this, entity));
         });
         overlapCallbacks.forEach(callback -> {
             callback.run();

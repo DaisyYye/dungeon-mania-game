@@ -7,7 +7,7 @@ import dungeonmania.entities.collectables.Bomb;
 import dungeonmania.map.GameMap;
 import dungeonmania.util.Position;
 
-public class Switch extends MovableEntity {
+public class Switch extends OverlappableEntity {
     private boolean activated;
     private List<Bomb> bombs = new ArrayList<>();
 

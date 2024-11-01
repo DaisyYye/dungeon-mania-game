@@ -7,7 +7,7 @@ import dungeonmania.entities.enemies.Spider;
 import dungeonmania.entities.inventory.Inventory;
 import dungeonmania.util.Position;
 
-public class Door extends MovableEntity {
+public class Door extends OverlappableEntity {
     private boolean open = false;
     private int number;
 
