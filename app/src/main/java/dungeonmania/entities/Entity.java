@@ -30,11 +30,21 @@ public abstract class Entity {
         return false;
     }
 
-    public abstract void onOverlap(GameMap map, Entity entity);
+    // use setPosition
+    @Deprecated(forRemoval = true)
+    public void translate(Direction direction) {
+        previousPosition = this.position;
+        this.position = Position.translateBy(this.position, direction);
+        if (!previousPosition.equals(this.position)) {
+            previousDistinctPosition = previousPosition;
+        }
+    }
 
-    public abstract void onMovedAway(GameMap map, Entity entity);
-
-    public abstract void onDestroy(GameMap gameMap);
+    // use setPosition
+    @Deprecated(forRemoval = true)
+    public void translate(Position offset) {
+        this.position = Position.translateBy(this.position, offset);
+    }
 
     public Position getPosition() {
         return position;
