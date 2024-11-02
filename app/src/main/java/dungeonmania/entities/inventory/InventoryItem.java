@@ -21,9 +21,4 @@ public abstract class InventoryItem extends OverlappableEntity {
 
     @Override
     public abstract void onOverlap(GameMap map, Entity entity);
-
-    public abstract BattleStatistics applyBuff(BattleStatistics origin);
-
-    // public abstract int getDurability();
-
 }

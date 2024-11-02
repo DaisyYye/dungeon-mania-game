@@ -52,11 +52,6 @@ public abstract class Enemy extends OverlappableEntity implements Battleable, De
             map.getPlayer().removePotionListener((PotionListener) this);
     }
 
-    @Override
-    public void onMovedAway(GameMap map, Entity entity) {
-        return;
-    }
-
     public void move(Game game) {
         if (movementStrategy != null) {
             Position nextPos = movementStrategy.getNextPosition(this, game);
