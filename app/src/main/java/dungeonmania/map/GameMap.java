@@ -15,6 +15,7 @@ import dungeonmania.entities.PotionListener;
 import dungeonmania.entities.Switch;
 import dungeonmania.entities.collectables.Bomb;
 import dungeonmania.entities.enemies.Enemy;
+import dungeonmania.entities.enemies.ZombieToast;
 import dungeonmania.entities.enemies.ZombieToastSpawner;
 import dungeonmania.util.Direction;
 import dungeonmania.util.Position;
@@ -281,5 +282,16 @@ public class GameMap {
 
     public void setGame(Game game) {
         this.game = game;
+    }
+
+    public boolean hasNoZombies() {
+        for (GraphNode node : nodes.values()) {
+            for (Entity entity : node.getEntities()) {
+                if (entity instanceof ZombieToast) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 }

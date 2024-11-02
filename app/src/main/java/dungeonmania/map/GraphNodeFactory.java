@@ -31,6 +31,8 @@ public class GraphNodeFactory {
         case "door":
         case "key":
         case "sun_stone":
+        case "sceptre":
+        case "midnight_armour":
             return new GraphNode(factory.createEntity(jsonEntity));
         default:
             throw new IllegalArgumentException(

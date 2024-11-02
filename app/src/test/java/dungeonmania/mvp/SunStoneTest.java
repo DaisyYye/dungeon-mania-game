@@ -1,6 +1,7 @@
 package dungeonmania.mvp;
 
 import dungeonmania.DungeonManiaController;
+import dungeonmania.exceptions.InvalidActionException;
 import dungeonmania.response.models.DungeonResponse;
 import dungeonmania.util.Direction;
 import dungeonmania.util.Position;
@@ -50,4 +51,31 @@ public class SunStoneTest {
         assertEquals(1, TestUtils.getInventory(res, "sun_stone").size());
     }
 
+    @Test
+    @Tag("12-3")
+    @DisplayName("Test SunStone cannot be used to bribe")
+    public void sunStoneBribe() {
+        DungeonManiaController dmc = new DungeonManiaController();
+        DungeonResponse res = dmc.newGame("d_sunStoneTest_sunStoneCannotBribe", "c_sunStoneTest_sunStoneCannotBribe");
+        String mercId = TestUtils.getEntitiesStream(res, "mercenary").findFirst().get().getId();
+
+        assertEquals(new Position(5, 5), getMercPos(res));
+        assertEquals(TestUtils.getEntities(res, "mercenary").size(), 1);
+
+        // Pick up SunStone
+        res = dmc.tick(Direction.RIGHT);
+        assertEquals(1, TestUtils.getInventory(res, "sun_stone").size());
+        assertEquals(0, TestUtils.getInventory(res, "treasure").size());
+
+        assertEquals(res.getBattles().size(), 0);
+        assertEquals(TestUtils.getEntities(res, "mercenary").size(), 1);
+
+        // Attempt to bribe
+        assertThrows(InvalidActionException.class, () -> dmc.interact(mercId));
+        assertEquals(1, TestUtils.getInventory(res, "sun_stone").size());
+    }
+
+    private Position getMercPos(DungeonResponse res) {
+        return TestUtils.getEntities(res, "mercenary").get(0).getPosition();
+    }
 }

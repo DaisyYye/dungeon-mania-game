@@ -67,8 +67,6 @@ public class Mercenary extends Enemy implements Interactable, PotionListener {
      * bribe the merc
      */
     private void bribe(Player player) {
-        if (!canBeBribed(player))
-            return;
         for (int i = 0; i < bribeAmount; i++) {
             player.use(Treasure.class);
         }
@@ -77,6 +75,8 @@ public class Mercenary extends Enemy implements Interactable, PotionListener {
 
     @Override
     public void interact(Player player, Game game) {
+        if (!canBeBribed(player))
+            return;
         allied = true;
         setMovementStrategy(alliedMovement);
         bribe(player);

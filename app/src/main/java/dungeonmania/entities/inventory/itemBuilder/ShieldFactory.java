@@ -2,6 +2,7 @@ package dungeonmania.entities.inventory.itemBuilder;
 
 import dungeonmania.entities.EntityFactory;
 import dungeonmania.entities.collectables.Key;
+import dungeonmania.entities.collectables.SunStone;
 import dungeonmania.entities.collectables.Treasure;
 import dungeonmania.entities.collectables.Wood;
 import dungeonmania.entities.inventory.Inventory;
@@ -22,8 +23,10 @@ public class ShieldFactory implements BuildItem {
             inventory.removeFirstN(Wood.class, 2);
             if (inventory.count(Treasure.class) >= 1) {
                 inventory.removeFirstN(Treasure.class, 1);
-            } else {
+            } else if (inventory.count(Key.class) >= 1) {
                 inventory.removeFirstN(Key.class, 1);
+            } else {
+                inventory.removeFirstN(SunStone.class, 1);
             }
         }
         return factory.buildShield();

@@ -9,21 +9,27 @@ import dungeonmania.entities.Entity;
 import dungeonmania.entities.EntityFactory;
 import dungeonmania.entities.Player;
 import dungeonmania.entities.buildables.Bow;
+import dungeonmania.entities.collectables.Key;
 import dungeonmania.entities.collectables.SunStone;
 import dungeonmania.entities.collectables.Sword;
 import dungeonmania.entities.collectables.Treasure;
 import dungeonmania.entities.collectables.Useable;
 import dungeonmania.entities.inventory.itemBuilder.BowFactory;
 import dungeonmania.entities.inventory.itemBuilder.BuildItem;
+import dungeonmania.entities.inventory.itemBuilder.MidnightArmourFactory;
+import dungeonmania.entities.inventory.itemBuilder.SceptreFactory;
 import dungeonmania.entities.inventory.itemBuilder.ShieldFactory;
 
 public class Inventory {
     private List<InventoryItem> items = new ArrayList<>();
     private List<BuildItem> factories = new ArrayList<>();
+    // private GameMap gameMap;
 
     public Inventory() {
         factories.add(new BowFactory());
         factories.add(new ShieldFactory());
+        factories.add(new MidnightArmourFactory());
+        factories.add(new SceptreFactory());
     }
 
     public boolean add(InventoryItem item) {
@@ -112,5 +118,13 @@ public class Inventory {
 
     public int countUsableTreasures() {
         return (int) items.stream().filter(item -> item instanceof Treasure && !(item instanceof SunStone)).count();
+    }
+
+    public boolean hasKey() {
+        return items.stream().anyMatch(item -> item instanceof Key);
+    }
+
+    public boolean removeKey() {
+        return items.removeIf(item -> item instanceof Key);
     }
 }
