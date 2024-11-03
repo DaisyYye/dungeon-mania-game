@@ -5,6 +5,7 @@ import org.json.JSONObject;
 
 import dungeonmania.goals.concreteGoals.AndGoal;
 import dungeonmania.goals.concreteGoals.BouldersGoal;
+import dungeonmania.goals.concreteGoals.EnemyGoal;
 import dungeonmania.goals.concreteGoals.ExitGoal;
 import dungeonmania.goals.concreteGoals.OrGoal;
 import dungeonmania.goals.concreteGoals.TreasureGoal;
@@ -28,6 +29,7 @@ public class GoalFactory {
         case "treasure":
             int treasureGoal = config.optInt("treasure_goal", 1);
             return createTreasureGoal(treasureGoal);
+        case "enemies": //new case stub
         default:
             return null;
         }
@@ -43,6 +45,10 @@ public class GoalFactory {
 
     public static TreasureGoal createTreasureGoal(int target) {
         return new TreasureGoal(target);
+    }
+
+    // new function stub
+    public static EnemyGoal createEnemyGoal(int target) {
     }
 
     public static AndGoal createAndGoal(Goal goal1, Goal goal2) {
