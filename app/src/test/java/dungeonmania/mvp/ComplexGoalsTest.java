@@ -163,4 +163,40 @@ public class ComplexGoalsTest {
         assertTrue(TestUtils.getGoals(res).contains(":exit"));
         assertTrue(TestUtils.getGoals(res).contains(":boulders"));
     }
+
+    //Function Stubs for JUnit Tests Task2a
+    @Test
+    @Tag("14-7")
+    @DisplayName("Testing that the exit goal must be achieved last in EXIT and ENEMY")
+    public void exitAndEnemyOrder() {
+
+    }
+
+    @Test
+    @Tag("14-8")
+    @DisplayName("Testing that the exit goal must be achieved last in EXIT and ENEMY and TREASURE")
+    public void exitAndEnemyandTreasureOrder() {
+
+    }
+
+    @Test
+    @Tag("14-8")
+    @DisplayName("Testing that the exit goal must be achieved last in EXIT and ENEMY and BOULDER")
+    public void exitAndEnemyandBoulderOrder() {
+
+    }
+
+    @Test
+    @Tag("14-9")
+    @DisplayName("Testing a map with 5 conjunction goal")
+    public void andAllWithEnemy() {
+
+    }
+
+    @Test
+    @Tag("14-10")
+    @DisplayName("Testing a map with 5 disjunction goal")
+    public void orAllWithEnemy() {
+
+    }
 }

@@ -122,4 +122,47 @@ public class BasicGoalsTest {
         // assert goal met
         assertEquals("", TestUtils.getGoals(res));
     }
+
+    // Function Stubs for JUnit Tests Task2a
+    @Test
+    @Tag("13-5-1")
+    @DisplayName("Test achieving a basic enemy goal - spiders / no spawners")
+    public void enemy1() {
+
+    }
+
+    @Test
+    @Tag("13-5-2")
+    @DisplayName("Test achieving a basic enemy goal - mercenary / no spawners")
+    public void enemy2() {
+
+    }
+
+    @Test
+    @Tag("13-5-3")
+    @DisplayName("Test achieving a basic enemy goal - zombietoast / zombietoast spawners")
+    public void enemy3() {
+
+    }
+
+    @Test
+    @Tag("13-5-4")
+    @DisplayName("Test achieving a basic enemy goal - 2 spiders / no spawners")
+    public void enemy4() {
+
+    }
+
+    @Test
+    @Tag("13-5-5")
+    @DisplayName("Test achieving a basic enemy goal - 2 mercenary / no spawners")
+    public void enemy5() {
+
+    }
+
+    @Test
+    @Tag("13-5-6")
+    @DisplayName("Test achieving a basic enemy goal - 2 zombietoast / zombietoast spawners")
+    public void enemy6() {
+
+    }
 }
