@@ -208,6 +208,55 @@ public class SceptreTest {
         assertEquals(1, res.getBattles().size());
     }
 
+    @Test
+    @Tag("17-7")
+    @DisplayName("Test Bribed Mercenary Remains Allied After Sceptre Duration Ends")
+    public void bribedMercenaryRemainsAlliedAfterSceptreDurationEnds() {
+        DungeonManiaController dmc = new DungeonManiaController();
+        DungeonResponse res = dmc.newGame("d_SceptreTest_BribedRemainsAllied", "c_SceptreTest_BribedRemainsAllied");
+
+        // Find two mercenaries: one to be bribed, one to be temporarily controlled
+        String mercId = TestUtils.getEntitiesStream(res, "mercenary").findFirst().get().getId();
+        String alliedeMercId = TestUtils.getEntitiesStream(res, "mercenary").skip(1).findFirst().get().getId();
+        assertEquals(new Position(9, 9), TestUtils.getEntities(res, "mercenary").get(0).getPosition());
+        assertEquals(new Position(1, 2), TestUtils.getEntities(res, "mercenary").get(1).getPosition());
+
+        // Pick up treasure and bribe the first mercenary
+        res = dmc.tick(Direction.RIGHT);
+        assertEquals(1, TestUtils.getInventory(res, "treasure").size());
+        assertEquals(new Position(1, 1), TestUtils.getEntities(res, "mercenary").get(1).getPosition());
+        res = assertDoesNotThrow(() -> dmc.interact(alliedeMercId));
+
+        // Building the Sceptre
+        res = dmc.tick(Direction.RIGHT);
+        res = dmc.tick(Direction.RIGHT);
+        res = dmc.tick(Direction.RIGHT);
+        res = assertDoesNotThrow(() -> dmc.build("sceptre"));
+        assertEquals(1, TestUtils.getInventory(res, "sceptre").size());
+
+        // Use Sceptre on the second mercenary
+        res = assertDoesNotThrow(() -> dmc.interact(mercId));
+
+        // 3 ticks for this test
+        res = dmc.tick(Direction.RIGHT); // Tick 1 - Still controlled by Sceptre
+        res = dmc.tick(Direction.RIGHT); // Tick 2 - Still controlled by Sceptre
+        res = dmc.tick(Direction.RIGHT); // Tick 3 - Sceptre duration ends
+
+        // Verify that the bribed mercenary remains allied
+        // Ally follows the player
+        res = dmc.tick(Direction.LEFT);
+        assertEquals(new Position(6, 0), getPlayerPos(res));
+        assertEquals(new Position(7, 0), TestUtils.getEntities(res, "mercenary").get(1).getPosition());
+
+        res = dmc.tick(Direction.DOWN);
+        assertEquals(new Position(6, 1), getPlayerPos(res));
+        assertEquals(new Position(6, 0), TestUtils.getEntities(res, "mercenary").get(1).getPosition());
+
+        res = dmc.tick(Direction.DOWN);
+        assertEquals(new Position(6, 2), getPlayerPos(res));
+        assertEquals(new Position(6, 1), TestUtils.getEntities(res, "mercenary").get(1).getPosition());
+    }
+
     private Position getMercPos(DungeonResponse res) {
         return TestUtils.getEntities(res, "mercenary").get(0).getPosition();
     }

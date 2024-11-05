@@ -26,7 +26,7 @@ public class Sceptre extends Buildable implements Useable {
             duration--;
             if (duration < 0) {
                 active = false;
-                game.checkMercenaryAllegianceStatus();
+                game.setAllMercenariesAllied(false);
             }
         }
     }

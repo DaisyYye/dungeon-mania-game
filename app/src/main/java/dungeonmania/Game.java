@@ -220,7 +220,10 @@ public class Game {
 
     public void setAllMercenariesAllied(boolean allied) {
         for (Entity entity : map.getEntities(Mercenary.class)) {
-            ((Mercenary) entity).setAllied(allied);
+            Mercenary mercenary = (Mercenary) entity;
+            if (!mercenary.isPermanantlyAllied()) {
+                mercenary.handleSceptreEffect(allied);
+            }
 
         }
     }
@@ -232,5 +235,9 @@ public class Game {
         } else {
             setAllMercenariesAllied(false);
         }
+    }
+
+    public List<Mercenary> getMercenaries() {
+        return map.getEntities(Mercenary.class);
     }
 }
