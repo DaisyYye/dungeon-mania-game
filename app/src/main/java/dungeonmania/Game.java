@@ -104,8 +104,6 @@ public class Game {
             throw new InvalidActionException("Entity cannot be interacted");
         }
         registerOnce(() -> ((Interactable) e).interact(player, this), PLAYER_MOVEMENT, "playerInteracts");
-
-        // destroys spawner after interacting with it
         if (e instanceof ZombieToastSpawner) {
             map.destroyEntity(e);
         }
