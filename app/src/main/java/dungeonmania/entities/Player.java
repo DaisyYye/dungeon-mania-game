@@ -45,6 +45,14 @@ public class Player extends OverlappableEntity implements Battleable {
         state = new BaseState(this);
     }
 
+    //task2a
+    public int getEnemiesDefeatedCount() {
+    }
+
+    //task2a
+    public void defeatedEnemy() {
+    }
+
     public int getCollectedTreasureCount() {
         return collectedTreasureCount;
     }
