@@ -9,9 +9,11 @@ import dungeonmania.entities.Entity;
 import dungeonmania.entities.EntityFactory;
 import dungeonmania.entities.Interactable;
 import dungeonmania.entities.Player;
+import dungeonmania.entities.buildables.Sceptre;
 import dungeonmania.entities.collectables.Bomb;
 import dungeonmania.entities.collectables.potions.Potion;
 import dungeonmania.entities.enemies.Enemy;
+import dungeonmania.entities.enemies.Mercenary;
 import dungeonmania.exceptions.InvalidActionException;
 import dungeonmania.goals.Goal;
 import dungeonmania.map.GameMap;
@@ -86,6 +88,10 @@ public class Game {
     }
 
     public Game build(String buildable) throws InvalidActionException {
+        if (buildable.equals("midnight_armour") && map.hasZombies()) {
+            throw new InvalidActionException(String.format("%s cannot be built", buildable));
+        }
+
         List<String> buildables = player.getBuildables();
         if (!buildables.contains(buildable)) {
             throw new InvalidActionException(String.format("%s cannot be built", buildable));
@@ -148,6 +154,10 @@ public class Game {
                 nextTickSub.add(currentAction);
             }
         }
+        Sceptre sceptre = getSceptre();
+        if (sceptre != null && sceptre.isActive()) {
+            sceptre.tick(this);
+        }
         isInTick = false;
         nextTickSub.addAll(addingSub);
         addingSub = new PriorityQueue<>();
@@ -202,5 +212,25 @@ public class Game {
 
     public BattleFacade getBattleFacade() {
         return battleFacade;
+    }
+
+    public Sceptre getSceptre() {
+        return player.getSceptre();
+    }
+
+    public void setAllMercenariesAllied(boolean allied) {
+        for (Entity entity : map.getEntities(Mercenary.class)) {
+            ((Mercenary) entity).setAllied(allied);
+
+        }
+    }
+
+    public void checkMercenaryAllegianceStatus() {
+        Sceptre sceptre = getSceptre();
+        if (sceptre != null && sceptre.isActive()) {
+            setAllMercenariesAllied(true);
+        } else {
+            setAllMercenariesAllied(false);
+        }
     }
 }

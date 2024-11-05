@@ -288,14 +288,12 @@ public class GameMap {
         this.game = game;
     }
 
-    public boolean hasNoZombies() {
-        for (GraphNode node : nodes.values()) {
-            for (Entity entity : node.getEntities()) {
-                if (entity instanceof ZombieToast) {
-                    return false;
-                }
+    public boolean hasZombies() {
+        for (Entity e : getEntities()) {
+            if (e instanceof ZombieToast) {
+                return true;
             }
         }
-        return true;
+        return false;
     }
 }

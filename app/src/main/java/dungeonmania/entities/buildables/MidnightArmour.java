@@ -1,9 +1,9 @@
 package dungeonmania.entities.buildables;
 
 import dungeonmania.battles.BattleStatistics;
-import dungeonmania.entities.collectables.BattleItems;
+import dungeonmania.entities.Player;
 
-public class MidnightArmour extends Buildable implements BattleItems {
+public class MidnightArmour extends Buildable {
     private int attack;
     private int defense;
 
@@ -13,14 +13,14 @@ public class MidnightArmour extends Buildable implements BattleItems {
         this.defense = defense;
     }
 
-    @Override
-    public BattleStatistics applyBuff(BattleStatistics origin) {
-        return BattleStatistics.applyBuff(origin, new BattleStatistics(0, attack, defense, 1, 1));
-    }
+    public void use(Player player) {
+        BattleStatistics currentStats = player.getBattleStatistics();
 
-    @Override
-    public int getDurability() {
-        return 1;
+        BattleStatistics newStats = new BattleStatistics(currentStats.getHealth(), currentStats.getAttack() + attack,
+                currentStats.getDefence() + defense, currentStats.getMagnifier(), currentStats.getReducer(),
+                currentStats.isInvincible(), currentStats.isEnabled());
+
+        player.setBattleStatistics(newStats);
     }
 
 }

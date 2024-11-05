@@ -8,6 +8,7 @@ import java.util.HashSet;
 
 import dungeonmania.battles.BattleStatistics;
 import dungeonmania.battles.Battleable;
+import dungeonmania.entities.buildables.Sceptre;
 import dungeonmania.entities.collectables.Bomb;
 import dungeonmania.entities.collectables.SunStone;
 import dungeonmania.entities.collectables.Treasure;
@@ -56,6 +57,14 @@ public class Player extends OverlappableEntity implements Battleable {
 
     public Useable getWeapon() {
         return inventory.getWeapon();
+    }
+
+    public boolean hasSceptre() {
+        return inventory.hasSceptre();
+    }
+
+    public Sceptre getSceptre() {
+        return inventory.getSceptre();
     }
 
     public List<String> getBuildables() {
@@ -165,6 +174,10 @@ public class Player extends OverlappableEntity implements Battleable {
         return battleStatistics;
     }
 
+    public void setBattleStatistics(BattleStatistics battleStatistics) {
+        this.battleStatistics = battleStatistics;
+    }
+
     public <T extends InventoryItem> int countEntityOfType(Class<T> itemType) {
         return inventory.count(itemType);
     }
@@ -192,4 +205,13 @@ public class Player extends OverlappableEntity implements Battleable {
     public void removePotionListener(PotionListener e) {
         potionListeners.remove(e);
     }
+
+    public double getPlayerAttack() {
+        return battleStatistics.getAttack();
+    }
+
+    public double getPlayerDefense() {
+        return battleStatistics.getDefence();
+    }
+
 }

@@ -9,6 +9,7 @@ import dungeonmania.entities.Entity;
 import dungeonmania.entities.EntityFactory;
 import dungeonmania.entities.Player;
 import dungeonmania.entities.buildables.Bow;
+import dungeonmania.entities.buildables.Sceptre;
 import dungeonmania.entities.collectables.Key;
 import dungeonmania.entities.collectables.SunStone;
 import dungeonmania.entities.collectables.Sword;
@@ -23,7 +24,6 @@ import dungeonmania.entities.inventory.itemBuilder.ShieldFactory;
 public class Inventory {
     private List<InventoryItem> items = new ArrayList<>();
     private List<BuildItem> factories = new ArrayList<>();
-    // private GameMap gameMap;
 
     public Inventory() {
         factories.add(new BowFactory());
@@ -54,7 +54,7 @@ public class Inventory {
     public InventoryItem checkBuildCriteria(Player p, boolean remove, boolean forceShield, EntityFactory factory) {
         for (BuildItem itemFactory : factories) {
             if (itemFactory.canBuild(this, forceShield)) {
-                return itemFactory.build(factory, this, remove);
+                return itemFactory.build(factory, this, remove, p);
             }
         }
         return null;
@@ -101,6 +101,14 @@ public class Inventory {
         return weapon;
     }
 
+    public boolean hasSceptre() {
+        return getFirst(Sceptre.class) != null;
+    }
+
+    public Sceptre getSceptre() {
+        return getFirst(Sceptre.class);
+    }
+
     public <T extends InventoryItem> boolean removeFirstN(Class<T> itemType, int count) {
         int removedCount = 0;
         Iterator<InventoryItem> iterator = items.iterator();
@@ -116,6 +124,18 @@ public class Inventory {
         return removedCount > 0;
     }
 
+    public boolean removeNonSunStoneTreasure() {
+        Iterator<InventoryItem> iterator = items.iterator();
+        while (iterator.hasNext()) {
+            InventoryItem item = iterator.next();
+            if (item instanceof Treasure && !(item instanceof SunStone)) {
+                iterator.remove();
+                return true;
+            }
+        }
+        return false;
+    }
+
     public int countUsableTreasures() {
         return (int) items.stream().filter(item -> item instanceof Treasure && !(item instanceof SunStone)).count();
     }
@@ -126,5 +146,13 @@ public class Inventory {
 
     public boolean removeKey() {
         return items.removeIf(item -> item instanceof Key);
+    }
+
+    public boolean hasTreasure() {
+        return items.stream().anyMatch(item -> item instanceof Treasure && !(item instanceof SunStone));
+    }
+
+    public List<InventoryItem> getitems() {
+        return items;
     }
 }

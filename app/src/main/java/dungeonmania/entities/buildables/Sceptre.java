@@ -5,18 +5,38 @@ import dungeonmania.entities.collectables.Useable;
 
 public class Sceptre extends Buildable implements Useable {
     private int duration;
+    private boolean active;
 
     public Sceptre(int duration) {
         super(null);
         this.duration = duration;
+        this.active = false;
     }
 
     @Override
     public void use(Game game) {
-        // can use the sceptre to control their minds without any distance constraint.
-        // But the effects only last for a certain number of ticks.
-        // This number of ticks begins counting down immediately after the sceptre is used.
-        return;
+        if (!active) {
+            active = true;
+            game.setAllMercenariesAllied(true);
+        }
+    }
+
+    public void tick(Game game) {
+        if (active) {
+            duration--;
+            if (duration < 0) {
+                active = false;
+                game.checkMercenaryAllegianceStatus();
+            }
+        }
+    }
+
+    public int getDuration() {
+        return duration;
+    }
+
+    public boolean isActive() {
+        return active;
     }
 
 }

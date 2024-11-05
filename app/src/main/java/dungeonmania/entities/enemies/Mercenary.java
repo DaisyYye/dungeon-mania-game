@@ -47,6 +47,15 @@ public class Mercenary extends Enemy implements Interactable, PotionListener {
         return allied;
     }
 
+    public void setAllied(boolean allied) {
+        this.allied = allied;
+        if (allied) {
+            setMovementStrategy(alliedMovement);
+        } else {
+            setMovementStrategy(new HostileMoveStrategy());
+        }
+    }
+
     @Override
     public void onOverlap(GameMap map, Entity entity) {
         if (allied)
@@ -60,7 +69,10 @@ public class Mercenary extends Enemy implements Interactable, PotionListener {
      * @return
      */
     private boolean canBeBribed(Player player) {
-        return bribeRadius >= 0 && player.countUsableTreasures() >= bribeAmount;
+        if (player.hasSceptre()) {
+            return true;
+        }
+        return (bribeRadius >= 0 && player.countUsableTreasures() >= bribeAmount);
     }
 
     /**
@@ -75,8 +87,13 @@ public class Mercenary extends Enemy implements Interactable, PotionListener {
 
     @Override
     public void interact(Player player, Game game) {
-        if (!canBeBribed(player))
+        if (!canBeBribed(player)) {
             return;
+        }
+        if (player.hasSceptre()) {
+            player.getSceptre().use(game);
+            return;
+        }
         allied = true;
         setMovementStrategy(alliedMovement);
         bribe(player);
