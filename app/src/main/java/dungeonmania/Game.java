@@ -199,10 +199,14 @@ public class Game {
 
     //task2a
     public int getEnemiesDefeatedCount() {
-    };
+        return player.getEnemiesDefeatedCount();
+    }
 
+    //task2a
     public int spawnersPresent() {
-    };
+        List<ZombieToastSpawner> spawners = map.getEntities(ZombieToastSpawner.class);
+        return spawners.size();
+    }
 
     public Player getPlayer() {
         return player;

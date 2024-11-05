@@ -29,13 +29,16 @@ public class GoalFactory {
         case "treasure":
             int treasureGoal = config.optInt("treasure_goal", 1);
             return createTreasureGoal(treasureGoal);
-        case "enemies": //new case stub
+        case "enemies":
+            int enemyGoal = config.optInt("enemy_goal", 1);
+            return createEnemyGoal(enemyGoal);
         default:
             return null;
         }
     }
 
     public static ExitGoal createExitGoal() {
+        System.err.println("when??");
         return new ExitGoal();
     }
 
@@ -47,8 +50,8 @@ public class GoalFactory {
         return new TreasureGoal(target);
     }
 
-    // new function stub
     public static EnemyGoal createEnemyGoal(int target) {
+        return new EnemyGoal(target);
     }
 
     public static AndGoal createAndGoal(Goal goal1, Goal goal2) {

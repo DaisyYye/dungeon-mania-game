@@ -216,6 +216,10 @@ public class GameMap {
     }
 
     public void destroyEntity(Entity entity) {
+        //task2a
+        if (entity instanceof Enemy) {
+            player.defeatedEnemy();
+        }
         removeNode(entity);
         if (entity instanceof Destroyable) {
             ((Destroyable) entity).onDestroy(this);
