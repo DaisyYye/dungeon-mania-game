@@ -12,6 +12,7 @@ import dungeonmania.entities.Player;
 import dungeonmania.entities.collectables.Bomb;
 import dungeonmania.entities.collectables.potions.Potion;
 import dungeonmania.entities.enemies.Enemy;
+import dungeonmania.entities.enemies.ZombieToastSpawner;
 import dungeonmania.exceptions.InvalidActionException;
 import dungeonmania.goals.Goal;
 import dungeonmania.map.GameMap;
@@ -103,6 +104,12 @@ public class Game {
             throw new InvalidActionException("Entity cannot be interacted");
         }
         registerOnce(() -> ((Interactable) e).interact(player, this), PLAYER_MOVEMENT, "playerInteracts");
+
+        // destroys spawner after interacting with it
+        if (e instanceof ZombieToastSpawner) {
+            map.destroyEntity(e);
+        }
+
         tick();
         return this;
     }

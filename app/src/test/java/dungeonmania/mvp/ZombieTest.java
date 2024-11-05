@@ -168,7 +168,9 @@ public class ZombieTest {
         assertThrows(IllegalArgumentException.class, () -> dmc.interact("random_invalid_id"));
         // cardinally adjacent: true, has sword: true
         res = assertDoesNotThrow(() -> dmc.interact(spawnerId));
-        assertEquals(1, TestUtils.countType(res, "zombie_toast_spawner"));
+        // assertEquals(1, TestUtils.countType(res, "zombie_toast_spawner")); //should be 0 as
+        // spawner is destroyed
+        assertEquals(0, TestUtils.countType(res, "zombie_toast_spawner"));
     }
 
     private List<EntityResponse> getZombies(DungeonResponse res) {
