@@ -227,17 +227,4 @@ public class Game {
 
         }
     }
-
-    public void checkMercenaryAllegianceStatus() {
-        Sceptre sceptre = getSceptre();
-        if (sceptre != null && sceptre.isActive()) {
-            setAllMercenariesAllied(true);
-        } else {
-            setAllMercenariesAllied(false);
-        }
-    }
-
-    public List<Mercenary> getMercenaries() {
-        return map.getEntities(Mercenary.class);
-    }
 }

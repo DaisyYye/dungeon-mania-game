@@ -31,10 +31,6 @@ public class Sceptre extends Buildable implements Useable {
         }
     }
 
-    public int getDuration() {
-        return duration;
-    }
-
     public boolean isActive() {
         return active;
     }
