@@ -29,10 +29,9 @@ public class Mercenary extends Enemy implements Interactable, PotionListener {
     private double allyAttack;
     private double allyDefence;
     private boolean allied = false;
+    private boolean alliedTemporarily = false;
     private boolean isAdjacentToPlayer = false;
     private AlliedMovement alliedMovement;
-
-    // private String movementType = "hostile";
 
     public Mercenary(Position position, double health, double attack, int bribeAmount, int bribeRadius,
             double allyAttack, double allyDefence) {
@@ -46,12 +45,30 @@ public class Mercenary extends Enemy implements Interactable, PotionListener {
     }
 
     public boolean isAllied() {
+        return allied || alliedTemporarily;
+    }
+
+    public boolean isPermanantlyAllied() {
         return allied;
+    }
+
+    public void setAllied(boolean allied) {
+        this.allied = allied;
+        updateMovementStrategy();
+    }
+
+    public void setAlliedTemporarily(boolean alliedTemporarily) {
+        this.alliedTemporarily = alliedTemporarily;
+        updateMovementStrategy();
+    }
+
+    public void handleSceptreEffect(boolean applyEffect) {
+        setAlliedTemporarily(applyEffect);
     }
 
     @Override
     public void onOverlap(GameMap map, Entity entity) {
-        if (allied)
+        if (isAllied())
             return;
         super.onOverlap(map, entity);
     }
@@ -62,7 +79,10 @@ public class Mercenary extends Enemy implements Interactable, PotionListener {
      * @return
      */
     private boolean canBeBribed(Player player) {
-        return bribeRadius >= 0 && player.countEntityOfType(Treasure.class) >= bribeAmount;
+        if (player.hasSceptre()) {
+            return true;
+        }
+        return (bribeRadius >= 0 && player.countUsableTreasures() >= bribeAmount);
     }
 
     /**
@@ -77,6 +97,13 @@ public class Mercenary extends Enemy implements Interactable, PotionListener {
 
     @Override
     public void interact(Player player, Game game) {
+        if (!canBeBribed(player)) {
+            return;
+        }
+        if (player.hasSceptre()) {
+            player.getSceptre().use(game);
+            return;
+        }
         allied = true;
         setMovementStrategy(alliedMovement);
         bribe(player);
@@ -86,19 +113,19 @@ public class Mercenary extends Enemy implements Interactable, PotionListener {
 
     @Override
     public boolean isInteractable(Player player) {
-        return !allied && canBeBribed(player);
+        return !isAllied() && canBeBribed(player);
     }
 
     @Override
     public BattleStatistics getBattleStatistics() {
-        if (!allied)
+        if (!isAllied())
             return super.getBattleStatistics();
         return new BattleStatistics(0, allyAttack, allyDefence, 1, 1);
     }
 
     @Override
     public void notifyPotion(Potion potion) {
-        if (allied)
+        if (isAllied())
             return;
 
         if (potion instanceof InvisibilityPotion)
@@ -109,9 +136,17 @@ public class Mercenary extends Enemy implements Interactable, PotionListener {
 
     @Override
     public void notifyNoPotion() {
-        if (allied)
+        if (isAllied())
             return;
 
         setMovementStrategy(new HostileMoveStrategy());
+    }
+
+    private void updateMovementStrategy() {
+        if (isAllied()) {
+            setMovementStrategy(alliedMovement);
+        } else {
+            setMovementStrategy(new HostileMoveStrategy());
+        }
     }
 }

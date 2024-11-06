@@ -8,7 +8,9 @@ import java.util.HashSet;
 
 import dungeonmania.battles.BattleStatistics;
 import dungeonmania.battles.Battleable;
+import dungeonmania.entities.buildables.Sceptre;
 import dungeonmania.entities.collectables.Bomb;
+import dungeonmania.entities.collectables.SunStone;
 import dungeonmania.entities.collectables.Treasure;
 import dungeonmania.entities.collectables.Useable;
 import dungeonmania.entities.collectables.potions.InvincibilityPotion;
@@ -66,6 +68,14 @@ public class Player extends OverlappableEntity implements Battleable {
         return inventory.getWeapon();
     }
 
+    public boolean hasSceptre() {
+        return inventory.hasSceptre();
+    }
+
+    public Sceptre getSceptre() {
+        return inventory.getSceptre();
+    }
+
     public List<String> getBuildables() {
         return inventory.getBuildables();
     }
@@ -118,8 +128,10 @@ public class Player extends OverlappableEntity implements Battleable {
 
     public <T extends InventoryItem> void use(Class<T> itemType) {
         T item = inventory.getFirst(itemType);
-        if (item != null)
-            inventory.remove(item);
+        if (item == null || item instanceof SunStone) {
+            return;
+        }
+        inventory.remove(item);
     }
 
     public void use(Bomb bomb, GameMap map) {
@@ -171,8 +183,16 @@ public class Player extends OverlappableEntity implements Battleable {
         return battleStatistics;
     }
 
+    public void setBattleStatistics(BattleStatistics battleStatistics) {
+        this.battleStatistics = battleStatistics;
+    }
+
     public <T extends InventoryItem> int countEntityOfType(Class<T> itemType) {
         return inventory.count(itemType);
+    }
+
+    public int countUsableTreasures() {
+        return inventory.countUsableTreasures();
     }
 
     public BattleStatistics applyBuff(BattleStatistics origin) {
@@ -194,4 +214,13 @@ public class Player extends OverlappableEntity implements Battleable {
     public void removePotionListener(PotionListener e) {
         potionListeners.remove(e);
     }
+
+    public double getPlayerAttack() {
+        return battleStatistics.getAttack();
+    }
+
+    public double getPlayerDefense() {
+        return battleStatistics.getDefence();
+    }
+
 }
