@@ -34,6 +34,7 @@ public class Player extends OverlappableEntity implements Battleable {
     private Set<PotionListener> potionListeners = new HashSet<>();
 
     private int collectedTreasureCount = 0;
+    private int enemiesDefeatedCount = 0;
 
     private PlayerState state;
 
@@ -43,6 +44,14 @@ public class Player extends OverlappableEntity implements Battleable {
                 BattleStatistics.DEFAULT_PLAYER_DAMAGE_REDUCER);
         inventory = new Inventory();
         state = new BaseState(this);
+    }
+
+    public int getEnemiesDefeatedCount() {
+        return enemiesDefeatedCount;
+    }
+
+    public void defeatedEnemy() {
+        enemiesDefeatedCount++;
     }
 
     public int getCollectedTreasureCount() {
