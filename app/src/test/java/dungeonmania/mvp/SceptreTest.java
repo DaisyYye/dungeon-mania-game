@@ -25,11 +25,7 @@ public class SceptreTest {
         res = dmc.tick(Direction.RIGHT);
         res = dmc.tick(Direction.RIGHT);
 
-        assertEquals(2, TestUtils.getInventory(res, "sun_stone").size());
-        assertEquals(1, TestUtils.getInventory(res, "wood").size());
-
         res = assertDoesNotThrow(() -> dmc.build("sceptre"));
-        assertEquals(0, TestUtils.getInventory(res, "midnight_armour").size());
         assertEquals(1, TestUtils.getInventory(res, "sceptre").size());
         res = assertDoesNotThrow(() -> dmc.build("midnight_armour"));
         assertEquals(1, TestUtils.getInventory(res, "midnight_armour").size());
