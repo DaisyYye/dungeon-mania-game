@@ -13,6 +13,30 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class SceptreTest {
     @Test
+    @Tag("0-5")
+    @DisplayName("Dryrun for sunstone and more buildables")
+    public void dryrunSunstoneAndBuildables() {
+        DungeonManiaController dmc = new DungeonManiaController();
+        DungeonResponse res = dmc.newGame("d_dryrun_sunstoneAndBuildables", "c_dryrun_sunstoneAndBuildables");
+        assertTrue(TestUtils.countType(res, "sun_stone") == 2);
+        res = dmc.tick(Direction.RIGHT);
+        res = dmc.tick(Direction.RIGHT);
+        res = dmc.tick(Direction.RIGHT);
+        res = dmc.tick(Direction.RIGHT);
+        res = dmc.tick(Direction.RIGHT);
+
+        assertEquals(2, TestUtils.getInventory(res, "sun_stone").size());
+        assertEquals(1, TestUtils.getInventory(res, "wood").size());
+
+        res = assertDoesNotThrow(() -> dmc.build("sceptre"));
+        assertEquals(0, TestUtils.getInventory(res, "midnight_armour").size());
+        assertEquals(1, TestUtils.getInventory(res, "sceptre").size());
+        res = assertDoesNotThrow(() -> dmc.build("midnight_armour"));
+        assertEquals(1, TestUtils.getInventory(res, "midnight_armour").size());
+
+    }
+
+    @Test
     @Tag("17-1")
     @DisplayName("Test Sceptre can be built by wood + key + sunstone")
     public void buildSceptre() {
