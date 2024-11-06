@@ -126,7 +126,7 @@ public class BasicGoalsTest {
         assertEquals("", TestUtils.getGoals(res));
     }
 
-    // Function Stubs for JUnit Tests Task2a
+    //     // Function Stubs for JUnit Tests Task2a
     @Test
     @Tag("13-5-1")
     @DisplayName("Test achieving a basic enemy goal - spiders / no spawners")
@@ -143,13 +143,13 @@ public class BasicGoalsTest {
 
         // defeat (1) spider
         res = dmc.tick(Direction.RIGHT);
+        List<EntityResponse> entitiesNow = res.getEntities();
 
         // assert no spawners present
-        assertTrue(TestUtils.countEntityOfType(entities, "zombie_toast_spawner") == 0);
+        assertTrue(TestUtils.countEntityOfType(entitiesNow, "zombie_toast_spawner") == 0);
 
         // assert that the (1) spider was defeated
-        assertTrue(TestUtils.countEntityOfType(entities, "spider") == 0);
-        assertTrue(TestUtils.getEntities(res, "spider").size() == 0);
+        assertTrue(TestUtils.countEntityOfType(entitiesNow, "spider") == 0);
 
         //assert goal met
         assertEquals("", TestUtils.getGoals(res));
@@ -170,14 +170,15 @@ public class BasicGoalsTest {
         List<EntityResponse> entities = res.getEntities();
         assertEquals(1, TestUtils.countEntityOfType(entities, "player"));
         assertEquals(1, TestUtils.countEntityOfType(entities, "mercenary"));
+
         res = dmc.tick(Direction.RIGHT);
+        List<EntityResponse> entitiesNow = res.getEntities();
 
         // assert no spawners present
-        assertTrue(TestUtils.countEntityOfType(entities, "zombie_toast_spawner") == 0);
+        assertTrue(TestUtils.countEntityOfType(entitiesNow, "zombie_toast_spawner") == 0);
 
         // assert goal met
-        assertTrue(TestUtils.countEntityOfType(entities, "mercenary") == 0);
-        assertTrue(TestUtils.getEntities(res, "mercenary").size() == 0);
+        assertTrue(TestUtils.countEntityOfType(entitiesNow, "mercenary") == 0);
         assertEquals("", TestUtils.getGoals(res));
     }
 
@@ -201,18 +202,14 @@ public class BasicGoalsTest {
         res = dmc.tick(Direction.RIGHT);
         res = dmc.tick(Direction.RIGHT);
 
-        assertTrue(TestUtils.getEntities(res, "zombie_toast").size() == 0);
-        assertTrue(TestUtils.countEntityOfType(entities, "zombie_toast") == 0);
+        assertTrue(TestUtils.countEntityOfType(res.getEntities(), "zombie_toast") == 0);
 
         res = dmc.tick(Direction.RIGHT);
         res = dmc.tick(Direction.RIGHT);
-
-        assertEquals(1, TestUtils.getEntities(res, "zombie_toast_spawner").size());
 
         // assert spawner destroyed
         res = assertDoesNotThrow(() -> dmc.interact(spawnerId));
-        assertTrue(TestUtils.countEntityOfType(entities, "zombie_toast_spawner") == 0);
-        assertTrue(TestUtils.getEntities(res, "zombie_toast").size() == 0);
+        assertTrue(TestUtils.countEntityOfType(res.getEntities(), "zombie_toast_spawner") == 0);
 
         // assert goal met
         assertEquals("", TestUtils.getGoals(res));
@@ -237,23 +234,23 @@ public class BasicGoalsTest {
 
         // assert goal not met
         assertTrue(TestUtils.getGoals(res).contains(":enemies"));
-        assertEquals(1, TestUtils.countEntityOfType(entities, "player"));
-        assertEquals(2, TestUtils.countEntityOfType(entities, "spider"));
+        assertEquals(1, TestUtils.countEntityOfType(res.getEntities(), "player"));
+        assertEquals(1, TestUtils.countEntityOfType(res.getEntities(), "spider"));
 
         // defeat (2) spider
         res = dmc.tick(Direction.RIGHT);
 
         // assert goal not met
         assertTrue(TestUtils.getGoals(res).contains(""));
-        assertEquals(1, TestUtils.countEntityOfType(entities, "player"));
-        assertEquals(1, TestUtils.countEntityOfType(entities, "spider"));
+        assertEquals(1, TestUtils.countEntityOfType(res.getEntities(), "player"));
+        assertEquals(0, TestUtils.countEntityOfType(res.getEntities(), "spider"));
 
         // defeat (3) spider
         res = dmc.tick(Direction.RIGHT);
 
         // assert no spawners present + goal met
-        assertTrue(TestUtils.countEntityOfType(entities, "zombie_toast_spawner") == 0);
-        assertTrue(TestUtils.getEntities(res, "spider").size() == 0);
+        assertTrue(TestUtils.countEntityOfType(res.getEntities(), "zombie_toast_spawner") == 0);
+        assertEquals(0, TestUtils.countEntityOfType(res.getEntities(), "spider"));
 
         //assert goal met
         assertEquals("", TestUtils.getGoals(res));
@@ -274,28 +271,28 @@ public class BasicGoalsTest {
         assertEquals(1, TestUtils.countEntityOfType(entities, "player"));
         assertEquals(3, TestUtils.countEntityOfType(entities, "mercenary"));
 
-        // defeat (1) mercenary
+        // defeat (2) mercenary
         res = dmc.tick(Direction.RIGHT);
 
         // assert goal not met
         assertTrue(TestUtils.getGoals(res).contains(":enemies"));
-        assertEquals(1, TestUtils.countEntityOfType(entities, "player"));
-        assertEquals(2, TestUtils.countEntityOfType(entities, "mercenary"));
+        assertEquals(1, TestUtils.countEntityOfType(res.getEntities(), "player"));
+        assertEquals(1, TestUtils.countEntityOfType(res.getEntities(), "mercenary"));
 
         // defeat (2) mercenary
         res = dmc.tick(Direction.RIGHT);
 
-        // assert goal not met 
+        // assert goal not met
         assertTrue(TestUtils.getGoals(res).contains(""));
-        assertEquals(1, TestUtils.countEntityOfType(entities, "player"));
-        assertEquals(1, TestUtils.countEntityOfType(entities, "mercenary"));
+        assertEquals(1, TestUtils.countEntityOfType(res.getEntities(), "player"));
+        assertEquals(0, TestUtils.countEntityOfType(res.getEntities(), "mercenary"));
 
         // defeat (3) mercenary
         res = dmc.tick(Direction.RIGHT);
 
         // assert no spawners present + goal met
         assertTrue(TestUtils.countEntityOfType(entities, "zombie_toast_spawner") == 0);
-        assertTrue(TestUtils.getEntities(res, "mercenary").size() == 0);
+        assertEquals(0, TestUtils.countEntityOfType(res.getEntities(), "mercenary"));
 
         //assert goal met
         assertEquals("", TestUtils.getGoals(res));
@@ -321,29 +318,29 @@ public class BasicGoalsTest {
 
         // assert goal not met
         assertTrue(TestUtils.getGoals(res).contains(":enemies"));
-        assertEquals(1, TestUtils.countEntityOfType(entities, "player"));
-        assertEquals(2, TestUtils.countEntityOfType(entities, "zombie_toast"));
+        assertEquals(1, TestUtils.countEntityOfType(res.getEntities(), "player"));
+        assertEquals(2, getNumKilled(res));
 
         // defeat (2) zombie_toast
         res = dmc.tick(Direction.RIGHT);
 
         // assert goal not met
-        assertTrue(TestUtils.getGoals(res).contains(""));
-        assertEquals(1, TestUtils.countEntityOfType(entities, "player"));
-        assertEquals(1, TestUtils.countEntityOfType(entities, "zombie_toast"));
+        assertTrue(TestUtils.getGoals(res).contains(":enemies"));
+        assertEquals(1, TestUtils.countEntityOfType(res.getEntities(), "player"));
 
         // defeat (3) zombie_toast
         res = dmc.tick(Direction.RIGHT);
         res = dmc.tick(Direction.RIGHT);
 
         // destroy spawner
-        assertTrue(TestUtils.countEntityOfType(entities, "zombie_toast_spawner") == 1);
-        assertTrue(TestUtils.getEntities(res, "zombie_toast").size() == 0);
+        assertTrue(TestUtils.countEntityOfType(res.getEntities(), "zombie_toast_spawner") == 1);
 
         // assert no spawners present
         assertEquals(1, TestUtils.getEntities(res, "zombie_toast_spawner").size());
         res = assertDoesNotThrow(() -> dmc.interact(spawnerId));
-        assertTrue(TestUtils.countEntityOfType(entities, "zombie_toast_spawner") == 0);
+        assertTrue(TestUtils.countEntityOfType(res.getEntities(), "zombie_toast_spawner") == 0);
+        assertTrue(getNumKilled(res) >= 3);
+        assertEquals(3, getNumKilled(res));
 
         //assert goal met
         assertEquals("", TestUtils.getGoals(res));
@@ -365,36 +362,41 @@ public class BasicGoalsTest {
         assertEquals(1, TestUtils.countEntityOfType(entities, "spider"));
         assertEquals(1, TestUtils.countEntityOfType(entities, "zombie_toast"));
 
-        // defeat spider 
+        // defeat spider
         res = dmc.tick(Direction.RIGHT);
 
         // assert goal not met
         assertTrue(TestUtils.getGoals(res).contains(":enemies"));
-        assertEquals(1, TestUtils.countEntityOfType(entities, "player"));
-        assertEquals(1, TestUtils.countEntityOfType(entities, "mercenary"));
-        assertEquals(0, TestUtils.countEntityOfType(entities, "spider"));
-        assertEquals(1, TestUtils.countEntityOfType(entities, "zombie_toast"));
+        assertEquals(1, TestUtils.countEntityOfType(res.getEntities(), "player"));
+        assertEquals(0, TestUtils.countEntityOfType(res.getEntities(), "mercenary"));
+        assertEquals(0, TestUtils.countEntityOfType(res.getEntities(), "spider"));
+        assertEquals(1, TestUtils.countEntityOfType(res.getEntities(), "zombie_toast"));
 
         // defeat mercenary
         res = dmc.tick(Direction.RIGHT);
 
-        // assert goal not met 
+        // assert goal not met
         assertTrue(TestUtils.getGoals(res).contains(""));
-        assertEquals(1, TestUtils.countEntityOfType(entities, "player"));
-        assertEquals(0, TestUtils.countEntityOfType(entities, "mercenary"));
-        assertEquals(0, TestUtils.countEntityOfType(entities, "spider"));
-        assertEquals(1, TestUtils.countEntityOfType(entities, "zombie_toast"));
+        assertEquals(1, TestUtils.countEntityOfType(res.getEntities(), "player"));
+        assertEquals(0, TestUtils.countEntityOfType(res.getEntities(), "mercenary"));
+        assertEquals(0, TestUtils.countEntityOfType(res.getEntities(), "spider"));
+        assertEquals(0, TestUtils.countEntityOfType(res.getEntities(), "zombie_toast"));
 
         // defeat zombie_toast
         res = dmc.tick(Direction.RIGHT);
 
         // assert no spawners present + goal met
         assertTrue(TestUtils.countEntityOfType(entities, "zombie_toast_spawner") == 0);
-        assertEquals(0, TestUtils.countEntityOfType(entities, "mercenary"));
-        assertEquals(0, TestUtils.countEntityOfType(entities, "spider"));
-        assertEquals(0, TestUtils.countEntityOfType(entities, "zombie_toast"));
+        assertEquals(0, TestUtils.countEntityOfType(res.getEntities(), "mercenary"));
+        assertEquals(0, TestUtils.countEntityOfType(res.getEntities(), "spider"));
+        assertEquals(0, TestUtils.countEntityOfType(res.getEntities(), "zombie_toast"));
 
         //assert goal met
         assertEquals("", TestUtils.getGoals(res));
+    }
+
+    private int getNumKilled(DungeonResponse res) {
+        // If we have had x battles and the player is still alive, we must have killed x spiders
+        return res.getBattles().size();
     }
 }

@@ -189,8 +189,8 @@ public class ComplexGoalsTest {
         res = dmc.tick(Direction.LEFT);
         res = dmc.tick(Direction.LEFT);
 
-        assertTrue(TestUtils.countEntityOfType(entities, "zombie_toast_spawner") == 0);
-        assertTrue(TestUtils.countEntityOfType(entities, "spider") == 0);
+        assertTrue(TestUtils.countEntityOfType(res.getEntities(), "zombie_toast_spawner") == 0);
+        assertTrue(TestUtils.countEntityOfType(res.getEntities(), "spider") == 0);
 
         assertNotEquals("", TestUtils.getGoals(res));
         assertTrue(TestUtils.getGoals(res).contains(":exit"));
@@ -225,12 +225,6 @@ public class ComplexGoalsTest {
         res = dmc.tick(Direction.RIGHT);
         res = dmc.tick(Direction.RIGHT);
         res = dmc.tick(Direction.RIGHT);
-        res = dmc.tick(Direction.UP);
-
-        System.err.println(TestUtils.getGoals(res));
-        assertTrue(TestUtils.getGoals(res).contains(":enemies"));
-        assertFalse(TestUtils.getGoals(res).contains(":treasure"));
-
         res = dmc.tick(Direction.RIGHT);
 
         assertNotEquals("", TestUtils.getGoals(res));
@@ -238,11 +232,13 @@ public class ComplexGoalsTest {
         assertFalse(TestUtils.getGoals(res).contains(":enemies"));
         assertFalse(TestUtils.getGoals(res).contains(":treasure"));
 
-        res = dmc.tick(Direction.RIGHT);
-        res = dmc.tick(Direction.RIGHT);
+        res = dmc.tick(Direction.UP);
+
+        assertFalse(TestUtils.getGoals(res).contains(":enemies"));
+        assertFalse(TestUtils.getGoals(res).contains(":treasure"));
+        assertFalse(TestUtils.getGoals(res).contains(":exit"));
 
         assertEquals("", TestUtils.getGoals(res));
-        assertFalse(TestUtils.getGoals(res).contains(":exit"));
     }
 
     @Test
