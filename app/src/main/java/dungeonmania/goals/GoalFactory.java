@@ -38,7 +38,6 @@ public class GoalFactory {
     }
 
     public static ExitGoal createExitGoal() {
-        System.err.println("when??");
         return new ExitGoal();
     }
 
