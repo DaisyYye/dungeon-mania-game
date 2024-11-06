@@ -3,6 +3,7 @@ package dungeonmania.entities;
 import dungeonmania.map.GameMap;
 
 import dungeonmania.entities.collectables.Key;
+import dungeonmania.entities.collectables.SunStone;
 import dungeonmania.entities.enemies.Spider;
 import dungeonmania.entities.inventory.Inventory;
 import dungeonmania.util.Position;
@@ -33,8 +34,13 @@ public class Door extends OverlappableEntity {
         Inventory inventory = player.getInventory();
         Key key = inventory.getFirst(Key.class);
 
-        if (hasKey(player)) {
+        if (key != null && key.getnumber() == number) {
             inventory.remove(key);
+            open();
+            return;
+        }
+        SunStone sunStone = inventory.getFirst(SunStone.class);
+        if (sunStone != null) {
             open();
         }
     }
@@ -43,7 +49,11 @@ public class Door extends OverlappableEntity {
         Inventory inventory = player.getInventory();
         Key key = inventory.getFirst(Key.class);
 
-        return (key != null && key.getnumber() == number);
+        if (key != null && key.getnumber() == number) {
+            return true;
+        }
+        SunStone sunStone = inventory.getFirst(SunStone.class);
+        return sunStone != null;
     }
 
     public boolean isOpen() {

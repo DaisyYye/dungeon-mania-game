@@ -1,6 +1,7 @@
 package dungeonmania.entities.inventory.itemBuilder;
 
 import dungeonmania.entities.EntityFactory;
+import dungeonmania.entities.Player;
 import dungeonmania.entities.collectables.Arrow;
 import dungeonmania.entities.collectables.Wood;
 import dungeonmania.entities.inventory.Inventory;
@@ -15,7 +16,7 @@ public class BowFactory implements BuildItem {
     }
 
     @Override
-    public InventoryItem build(EntityFactory factory, Inventory inventory, boolean removeMaterial) {
+    public InventoryItem build(EntityFactory factory, Inventory inventory, boolean removeMaterial, Player player) {
 
         if (removeMaterial) {
             inventory.removeFirstN(Wood.class, 1);

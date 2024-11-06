@@ -5,7 +5,7 @@ import dungeonmania.battles.BattleStatistics;
 import dungeonmania.entities.collectables.BattleItems;
 import dungeonmania.entities.collectables.Useable;
 
-public class Bow extends Buildable implements Useable, BattleItems {
+public class Bow extends Buildable implements BattleItems, Useable {
     private int durability;
 
     public Bow(int durability) {
