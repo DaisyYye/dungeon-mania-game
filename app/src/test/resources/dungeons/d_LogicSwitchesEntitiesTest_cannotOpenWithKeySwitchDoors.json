@@ -14,7 +14,8 @@
         {
             "x": 2,
             "y": 0,
-            "type": "switch_door"
+            "type": "switch_door",
+            "logic": "and"
         }
     ],
     "goal-condition": {
