@@ -33,6 +33,9 @@ public class Inventory {
     }
 
     public boolean add(InventoryItem item) {
+        if (item instanceof Key && hasKey()) {
+            return false;
+        }
         items.add(item);
         return true;
     }
