@@ -97,10 +97,6 @@ public class Inventory {
         return getFirst(Sword.class) != null || getFirst(Bow.class) != null;
     }
 
-    public boolean hasKey() {
-        return getFirst(Key.class) != null;
-    }
-
     public Useable getWeapon() {
         Useable weapon = getFirst(Sword.class);
         if (weapon == null)
