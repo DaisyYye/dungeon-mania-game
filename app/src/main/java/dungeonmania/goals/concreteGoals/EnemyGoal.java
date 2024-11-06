@@ -10,9 +10,6 @@ public class EnemyGoal extends Goal {
         this.target = target;
     }
 
-    //Defeat at least a certain number of enemies (i.e. ZombieToast, Spider, etc)
-    // Only count - does not discriminate type
-    //Destroy all spawners (i.e. ZombieToastSpawner)
     @Override
     public boolean achieved(Game game) {
         System.err.println(game.getEnemiesDefeatedCount() + " " + target + " " + game.spawnersPresent());

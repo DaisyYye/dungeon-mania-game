@@ -201,12 +201,10 @@ public class Game {
         return player.getCollectedTreasureCount();
     }
 
-    //task2a
     public int getEnemiesDefeatedCount() {
         return player.getEnemiesDefeatedCount();
     }
 
-    //task2a
     public int spawnersPresent() {
         List<ZombieToastSpawner> spawners = map.getEntities(ZombieToastSpawner.class);
         return spawners.size();

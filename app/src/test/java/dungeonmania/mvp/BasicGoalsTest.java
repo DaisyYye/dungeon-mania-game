@@ -126,7 +126,6 @@ public class BasicGoalsTest {
         assertEquals("", TestUtils.getGoals(res));
     }
 
-    //     // Function Stubs for JUnit Tests Task2a
     @Test
     @Tag("13-5-1")
     @DisplayName("Test achieving a basic enemy goal - spiders / no spawners")

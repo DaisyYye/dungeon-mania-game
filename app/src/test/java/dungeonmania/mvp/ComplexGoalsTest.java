@@ -167,7 +167,6 @@ public class ComplexGoalsTest {
         assertTrue(TestUtils.getGoals(res).contains(":boulders"));
     }
 
-    //Function Stubs for JUnit Tests Task2a
     @Test
     @Tag("14-7")
     @DisplayName("Testing that the exit goal must be achieved last in EXIT and ENEMY")
