@@ -9,6 +9,7 @@ import dungeonmania.entities.Entity;
 import dungeonmania.entities.EntityFactory;
 import dungeonmania.entities.Player;
 import dungeonmania.entities.buildables.Bow;
+import dungeonmania.entities.collectables.Key;
 import dungeonmania.entities.collectables.Sword;
 import dungeonmania.entities.collectables.Useable;
 import dungeonmania.entities.inventory.itemBuilder.BowFactory;
@@ -25,6 +26,9 @@ public class Inventory {
     }
 
     public boolean add(InventoryItem item) {
+        if (item instanceof Key && hasKey()) {
+            return false;
+        }
         items.add(item);
         return true;
     }
@@ -84,6 +88,10 @@ public class Inventory {
 
     public boolean hasWeapon() {
         return getFirst(Sword.class) != null || getFirst(Bow.class) != null;
+    }
+
+    public boolean hasKey() {
+        return getFirst(Key.class) != null;
     }
 
     public Useable getWeapon() {
