@@ -5,7 +5,7 @@ import dungeonmania.battles.BattleStatistics;
 import dungeonmania.entities.collectables.BattleItems;
 import dungeonmania.entities.collectables.Useable;
 
-public class Shield extends Buildable implements Useable, BattleItems {
+public class Shield extends Buildable implements BattleItems, Useable {
     private int durability;
     private double defence;
 
