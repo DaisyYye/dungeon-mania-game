@@ -19,8 +19,6 @@ import dungeonmania.entities.enemies.Enemy;
 import dungeonmania.entities.enemies.Mercenary;
 import dungeonmania.entities.inventory.Inventory;
 import dungeonmania.entities.inventory.InventoryItem;
-import dungeonmania.entities.playerState.BaseState;
-import dungeonmania.entities.playerState.PlayerState;
 import dungeonmania.map.GameMap;
 import dungeonmania.util.Direction;
 import dungeonmania.util.Position;
@@ -38,14 +36,15 @@ public class Player extends Entity implements OverlappableEntity, Battleable {
     private int collectedTreasureCount = 0;
     private int enemiesDefeatedCount = 0;
 
-    private PlayerState state;
+    private boolean isInvincible = false;
+    private boolean isInvisible = false;
 
     public Player(Position position, double health, double attack) {
         super(position);
         battleStatistics = new BattleStatistics(health, attack, 0, BattleStatistics.DEFAULT_DAMAGE_MAGNIFIER,
                 BattleStatistics.DEFAULT_PLAYER_DAMAGE_REDUCER);
         inventory = new Inventory();
-        state = new BaseState(this);
+        resetState();
     }
 
     public int getEnemiesDefeatedCount() {
@@ -142,22 +141,18 @@ public class Player extends Entity implements OverlappableEntity, Battleable {
     public void triggerNext(int currentTick) {
         if (queue.isEmpty()) {
             inEffective = null;
-            state.transitionBase();
+            resetState();
             potionListeners.forEach(PotionListener::notifyNoPotion);
             return;
         }
         inEffective = queue.remove();
         if (inEffective instanceof InvincibilityPotion) {
-            state.transitionInvincible();
+            setInvincibleState();
         } else {
-            state.transitionInvisible();
+            setInvisibleState();
         }
         potionListeners.forEach(e -> e.notifyPotion(inEffective));
         nextTrigger = currentTick + inEffective.getDuration();
-    }
-
-    public void changeState(PlayerState playerState) {
-        state = playerState;
     }
 
     public void use(Potion potion, int tick) {
@@ -196,9 +191,9 @@ public class Player extends Entity implements OverlappableEntity, Battleable {
     }
 
     public BattleStatistics applyBuff(BattleStatistics origin) {
-        if (state.isInvincible()) {
+        if (isInvincible) {
             return BattleStatistics.applyBuff(origin, new BattleStatistics(0, 0, 0, 1, 1, true, true));
-        } else if (state.isInvisible()) {
+        } else if (isInvisible) {
             return BattleStatistics.applyBuff(origin, new BattleStatistics(0, 0, 0, 1, 1, false, false));
         }
         return origin;
@@ -221,6 +216,21 @@ public class Player extends Entity implements OverlappableEntity, Battleable {
 
     public double getPlayerDefense() {
         return battleStatistics.getDefence();
+    }
+
+    private void resetState() {
+        isInvincible = false;
+        isInvisible = false;
+    }
+
+    private void setInvincibleState() {
+        isInvincible = true;
+        isInvisible = false;
+    }
+
+    private void setInvisibleState() {
+        isInvincible = false;
+        isInvisible = true;
     }
 
 }
