@@ -27,7 +27,7 @@ public class MidnightArmourFactory implements BuildItem {
         }
         MidnightArmour midnightArmour = (MidnightArmour) factory.buildMidnightArmour();
 
-        midnightArmour.use(player);
+        player.wear(midnightArmour);
 
         return midnightArmour;
     }

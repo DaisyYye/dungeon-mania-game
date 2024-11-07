@@ -8,6 +8,7 @@ import java.util.HashSet;
 
 import dungeonmania.battles.BattleStatistics;
 import dungeonmania.battles.Battleable;
+import dungeonmania.entities.buildables.MidnightArmour;
 import dungeonmania.entities.buildables.Sceptre;
 import dungeonmania.entities.collectables.Bomb;
 import dungeonmania.entities.collectables.SunStone;
@@ -215,12 +216,16 @@ public class Player extends Entity implements OverlappableEntity, Battleable {
         potionListeners.remove(e);
     }
 
-    public double getPlayerAttack() {
-        return battleStatistics.getAttack();
-    }
+    public void wear(MidnightArmour midnightArmour) {
+        BattleStatistics currentStats = getBattleStatistics();
+        double attack = midnightArmour.getAttack();
+        double defense = midnightArmour.getDefense();
 
-    public double getPlayerDefense() {
-        return battleStatistics.getDefence();
+        BattleStatistics newStats = new BattleStatistics(currentStats.getHealth(), currentStats.getAttack() + attack,
+                currentStats.getDefence() + defense, currentStats.getMagnifier(), currentStats.getReducer(),
+                currentStats.isInvincible(), currentStats.isEnabled());
+
+        setBattleStatistics(newStats);
     }
 
 }
