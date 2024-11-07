@@ -74,49 +74,136 @@ Factory Pattern is used to refactor GoalFactory and Goal in /goals. /goals/concr
 
 
 ### (f) Open Refactoring
+[Merge Request 1]https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/6
 
-[Merge Request 1](/put/links/here)
+For Bomb Class, state pattern should be used instead of manual state transition between         SPAWNED, INVENTORY, PLACED. To avoid empty methods, I slightly changed the state pattern so that each subclass does not have to override unless they have related features, similar to a template pattern. 
 
-[Briefly explain what you did]
 
-[Merge Request 2](/put/links/here)
+[Merge Request 2] https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/4
+The child class of buildable seems repetitive when they both implement a usable interface, so I moved the interface to the parent abstract class buildable. This also helps future Task 2 d) as the new buildables are also usable.
 
-[Briefly explain what you did]
+[Merge Request 3]https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/5
 
-[Merge Request 3](/put/links/here)
+I removed the 2 depreciated translate methods and replaced them by using setPosition.
 
-[Briefly explain what you did]
+[Merge Request 4] https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/11
 
-[Merge Request 4](/put/links/here)
+To fix the code smell of Long Class and Switch Statements, I extracted the logics of building inventories using Factory Pattern.
 
-[Briefly explain what you did]
+[Merge Request 5]https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/9
+Refactored the factory pattern in EntityFactory.java. I created new build methods for sword, bomb, invisibility potion, etc, removed that code from the constructEntity switch statement and then called the respective build methods for simplicity and to abide by the open-closed principle.
 
-[Merge Request 5](/put/links/here)
+[Merge Request 6] https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/10
+Refactored a law of demeter violation on entityfactory.java and added necessary method in GameMap.java.
 
-[Briefly explain what you did]
+[Merge Request 7]https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/12
+https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/21
 
-[Merge Request 6](/put/links/here)
+Refactored unused methods in Entity.Java and split logic into new abstract class MovableEntity and new interface Destroyable. The method onMovedAway is removed from the greater Entity classes and is only defined for switch because that is the only one it is used for.
 
-[Briefly explain what you did]
+[Merge Request 8]https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/25
 
-[Merge Request 7](/put/links/here)
+Refactor to have switch.java implement the Subject interface and bomb.java to use the Observer interface for simplicity and to adhere to open-closed principle.
 
-[Briefly explain what you did]
+[Merge Request 9]https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/23
+
+Refactored overlappable entity to be an interface rather than an abstract class since it only has a method and not any variables.
+
+[Merge Request 10]https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/22
+
+Bomb.java never uses applyBattleStatistics or uses durability. As it doesn't use the interface BattleItems, it is best to remove it.
+
+[Merge Request 11]https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/15
+
+Fixed code smell by the implemented interface.
 
 
 ## Task (2) Evolution of Requirements 👽
 
 ### (a) Microevolution - Enemy Goal
 
+https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/18
+
+**Assumptions**
+Enemygoal has a minimum target of 0 since zombie spawners aren't counted as an enemy and the player still has to destroy them, assuming that there will be enemies present / sufficient to defeat the goal. This is because otherwise the player can never complete the game.
+If there are no zombie spawners, then that part of the requirement is automatically met
+Enemies defeated is during a battle between the player and the enemy and it counts melee defeats (bomb related logics are undefined)
+
+**Design**
+
+Added Enemy Goals to the factory pattern in GoalFactory to create the goal and extend it to work for composite goals. Added functions in game.java and player.java to determine if any spawners are present and count the amount of enemies that the player has defeated and return that information from game to EnemyGoal.java.
+
+**Changes after review**
+
+Removed debugging messages from goalfactory.java
+Removed unnecessary comments from implementation in /dungeonmania
+
+**Test list**
+Test achieving a basic enemy goal - spiders / no spawners
+Test achieving a basic enemy goal - mercenary / no spawners
+Test achieving a basic enemy goal - zombietoast / zombietoast spawners
+Test achieving a basic enemy goal - 3 spiders / no spawners
+Test achieving a basic enemy goal - 3 mercenary / no spawners
+Test achieving a basic enemy goal - 3 zombietoast / zombietoast spawners
+Test achieving a basic enemy goal - 1 spider + 1 mercenary + 1 zombietoast / no spawners
+Testing that the exit goal must be achieved last in EXIT and ENEMY
+Testing that the exit goal must be achieved last in EXIT and ENEMY and TREASURE
+Testing that the exit goal must be achieved last in EXIT and ENEMY and BOULDER
+Testing a map with 4 conjunction goal
+Testing a map with 4 disjunction goal
+
+**Other notes**
+
+
+### (d) Sun Stone & More Buildables
+https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/14
+https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/20
+
+**Assumptions**
+Wood is consumed before Arrow. 
+Treasure is consumed before Key.
+There is no limitation on the number of Midnight Armour and Sceptre you can build.
+
+**Design**
+For SunStone as a collectable entity, I extended it from Treasure, which inherently made SunStone a Collectable. 
+For the new buildables, I extended them from the buildable interface, overwriting the abstract method use to fit the different functionality of Midnight Armour and Sceptre
+For the building logics of buildables, I extended from the Factory Pattern, creating two more factories and updated the Inventory class respectively. 
+
+**Changes after review**
+Moved typecheck outside of for loop
+
+**Test list**
+Test Midnight armour cannot be built with zombies
+Test Midnight armour can be built
+Test Midnight armour gives buffer instanly once built
+Test Sceptre can be built by wood + key + sunstone
+Test Sceptre can be built by 2 arrows + key + sunstone
+Test Sceptre can be built by  1 wood + treasure + sunstone"
+Test Sceptre can be built by  1 wood + 2 sunstone
+Test Sceptre can mind control without distance limitation
+Test Sceptre's mind control duration
+Test Bribed Mercenary Remains Allied After Sceptre Duration Ends
+Test SunStone is collectable
+Test SunStone can open a door and remain retained
+Test SunStone cannot be used to bribe
+Testing that SunStone counts towards the treasure goal"
+Test building a shield with a SunStone
+Test building a shield with Treasuer preferred before sunstone
+
+**Other notes**
+
+
+### (f) Logic Switches
+
 [Links to your merge requests](/put/links/here)
 
 **Assumptions**
 
-[Any assumptions made]
+SwitchDoor is a Door that can be opened by SunStone
+SwitchBomb acts the same as a normal bomb when it explodes. 
 
 **Design**
-
-[Design]
+The observer pattern is used, where the conducting entities notifies their observer of logical entities. The Strategy Pattern for logical rules uses the LogicalRule interface, implemented by the child of OR, AND, XOR, COAND. Similarly, the logical entity interface is implemented by Light Bulb, Switch Door and Bomb while the conducting abstract class is extended by switch and wire. 
 
 **Changes after review**
 
@@ -125,91 +212,32 @@ Factory Pattern is used to refactor GoalFactory and Goal in /goals. /goals/concr
 **Test list**
 
 [Test List]
-
+Test basic logic of AND logical lightbulb
+Test basic logic of XOR logical lightbulb
+Test activate logic of COAND logical lightbulb
+Test logic of COAND logical lightbulb
+Test logic of an AND logical bomb
+Test logic of an AND logical switch door
+Test basic logic of current can be conducted through wires and activated switches
+Test Light bulbs can be activated but do not transmit current
+Test switch doors can be activated but do not transmit current
+Test multiple switches powering a component - remain activated as long as there is a current
+Test spiders can just able to walk over Switch Doors like normal Doors.
+Test Light bulbs cannot be collected and is created as turned off
+Test switch doors cannot be opened by key
+Test wires cannot be collected and can be walked on
 **Other notes**
 
-[Any other notes]
 
-### Choice 1 (Insert choice)
+## Task (3) Investigation Task ⁉️
 
-[Links to your merge requests](/put/links/here)
+[Merge Request 1]https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/17
+Refactored the codebase to meet specification requirements: "Player cannot be allowed to pick up a second key."
+Previously, the player could pick up two keys - now a check is added in the codebase to ensure a player can only have one key in the inventory. 
 
-**Assumptions**
+[Merge Request 2]https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/16
+Refactored the codebase to meet specification requirement: "The spawner will be destroyed immediately and the durability of the weapon will be decreased by 1."
+Previously, the spawners were not destroyed and the tests accounted for this - testing that the count is equal to 1.
 
-[Any assumptions made]
-
-**Design**
-
-[Design]
-
-**Changes after review**
-
-[Design review/Changes made]
-
-**Test list**
-
-[Test List]
-
-**Other notes**
-
-[Any other notes]
-
-### Choice 2 (Insert choice)
-
-[Links to your merge requests](/put/links/here)
-
-**Assumptions**
-
-[Any assumptions made]
-
-**Design**
-
-[Design]
-
-**Changes after review**
-
-[Design review/Changes made]
-
-**Test list**
-
-[Test List]
-
-**Other notes**
-
-[Any other notes]
-
-### Choice 3 (Insert choice) (If you have a 3rd member)
-
-[Links to your merge requests](/put/links/here)
-
-**Assumptions**
-
-[Any assumptions made]
-
-**Design**
-
-[Design]
-
-**Changes after review**
-
-[Design review/Changes made]
-
-**Test list**
-
-[Test List]
-
-**Other notes**
-
-[Any other notes]
-
-## Task 3) Investigation Task ⁉️
-
-[Merge Request 1](/put/links/here)
-
-[Briefly explain what you did]
-
-[Merge Request 2](/put/links/here)
-
-[Briefly explain what you did]
-
-Add all other changes you made in the same format here:
+[Issue 3]
+The spec states DungeonResponse tick(String itemUsedId) throws IllegalArgumentException first if itemUsed is not a bomb, invincibility_potion, or an invisibility_potion, and then throws InvalidActionException If itemUsed is not in the player's inventory. However, the codebase reversed the order, checking if itemUsed is null first then checking if itemUsed is not the acceptable type. While this fails to align with the spec, checking null before type check makes more sense, hence is retained. 
