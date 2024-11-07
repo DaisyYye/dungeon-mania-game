@@ -1,0 +1,58 @@
+{
+    "entities": [
+        {
+            "x": 5,
+            "y": 0,
+            "type": "wall"
+        },
+        {
+            "x": 2,
+            "y": 1,
+            "type": "player"
+        },
+        {
+            "x": 3,
+            "y": 1,
+            "type": "boulder"
+        },
+        {
+            "x": 4,
+            "y": 1,
+            "type": "switch"
+        },
+        {
+            "x": 5,
+            "y": 1,
+            "type": "bomb",
+            "logic": "and"
+        },
+        {
+            "x": 6,
+            "y": 1,
+            "type": "wire"
+        },
+        {
+            "x": 3,
+            "y": 2,
+            "type": "boulder"
+        },
+        {
+            "x": 4,
+            "y": 2,
+            "type": "switch"
+        },
+        {
+            "x": 5,
+            "y": 2,
+            "type": "wire"
+        },
+        {
+            "x": 6,
+            "y": 2,
+            "type": "wire"
+        }
+    ],
+    "goal-condition": {
+        "goal": "exit"
+    }
+}

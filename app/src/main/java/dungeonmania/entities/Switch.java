@@ -18,15 +18,26 @@ public class Switch extends Conductor implements OverlappableEntity {
     private List<Wire> wires = new ArrayList<>();
 
     private List<Observer> observers = new ArrayList<>();
+    private List<Observer> observers = new ArrayList<>();
 
     public Switch(Position position) {
         super(position.asLayer(Entity.ITEM_LAYER));
     }
 
+    public void subscribe(Bomb b) {
+        observers.add(b);
+    }
     // public void subscribe(Observer observer) {
     //     observers.add(observer);
     // }
 
+    public void notifyObservers(GameMap map) {
+        for (Observer observer : observers) {
+            if (activated) {
+                observer.update(map);
+            }
+        }
+    }
     // public void unsubscribe(Observer observer) {
     //     observers.remove(observer);
     // }
@@ -64,6 +75,9 @@ public class Switch extends Conductor implements OverlappableEntity {
     //     }
     // }
 
+    public void unsubscribe(Bomb b) {
+        observers.remove(b);
+    }
     // public void unsubscribe(Entity l) {
     //     if (l instanceof Bomb) {
     //         bombs.remove(l);
@@ -88,8 +102,8 @@ public class Switch extends Conductor implements OverlappableEntity {
         if (entity instanceof Boulder) {
             activated = true;
             activationTick = map.getGame().getTick(); // demeter? I hardly know her HEYOO
-            for (Bomb b : bombs) {
-                b.activate(map);
+            for (Observer observer : observers) {
+                observer.update(map);
             }
         }
     }
