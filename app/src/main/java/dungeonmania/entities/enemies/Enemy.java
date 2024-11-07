@@ -12,7 +12,7 @@ import dungeonmania.entities.enemies.MoveStrategy.MoveStrategy;
 import dungeonmania.map.GameMap;
 import dungeonmania.util.Position;
 
-public abstract class Enemy extends OverlappableEntity implements Battleable, Destroyable {
+public abstract class Enemy extends Entity implements OverlappableEntity, Battleable, Destroyable {
     private BattleStatistics battleStatistics;
     private MoveStrategy movementStrategy;
 

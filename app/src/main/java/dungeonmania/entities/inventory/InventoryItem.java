@@ -9,7 +9,7 @@ import dungeonmania.util.Position;
 /**
  * An item in the inventory
  */
-public abstract class InventoryItem extends OverlappableEntity {
+public abstract class InventoryItem extends Entity implements OverlappableEntity {
     public InventoryItem(Position position) {
         super(position);
     }
