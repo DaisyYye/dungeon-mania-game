@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import dungeonmania.battles.BattleStatistics;
 import dungeonmania.entities.Entity;
 import dungeonmania.entities.Player;
 import dungeonmania.entities.Switch;
@@ -17,7 +16,7 @@ import dungeonmania.entities.collectables.bombState.BombState;
 import dungeonmania.entities.inventory.InventoryItem;
 import dungeonmania.map.GameMap;
 
-public class Bomb extends InventoryItem implements BattleItems {
+public class Bomb extends InventoryItem {
     public static final int DEFAULT_RADIUS = 1;
     private int radius;
     private BombState state;
@@ -60,16 +59,6 @@ public class Bomb extends InventoryItem implements BattleItems {
             entities.stream().map(Switch.class::cast).forEach(s -> s.subscribe(this, map));
             entities.stream().map(Switch.class::cast).forEach(s -> this.subscribe(s));
         });
-    }
-
-    @Override
-    public BattleStatistics applyBuff(BattleStatistics origin) {
-        return BattleStatistics.applyBuff(origin, new BattleStatistics(0, 0, 0, 1, 1, false, false));
-    }
-
-    @Override
-    public int getDurability() {
-        return Integer.MAX_VALUE;
     }
 
     public List<Switch> getSubscribers() {
