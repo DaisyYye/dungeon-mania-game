@@ -199,7 +199,7 @@ Test building a shield with Treasuer preferred before sunstone
 
 **Assumptions**
 
-SwitchDoor is a Door that can be opened by SunStone
+SwitchDoor cannot be opened by SunStone as logical entities only interact with logical entities or conductors.
 SwitchBomb acts the same as a normal bomb when it explodes. 
 
 **Design**
