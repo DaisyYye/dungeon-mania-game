@@ -54,8 +54,12 @@ public class Inventory {
         return buildables;
     }
 
-    public InventoryItem checkBuildCriteria(Player p, boolean remove, boolean forceShield, EntityFactory factory) {
+    public InventoryItem checkBuildCriteria(String entity, Player p, boolean remove, boolean forceShield,
+            EntityFactory factory) {
         for (BuildItem itemFactory : factories) {
+            if (!itemFactory.getItemType().equals(entity)) {
+                continue;
+            }
             if (itemFactory.canBuild(this, forceShield)) {
                 return itemFactory.build(factory, this, remove, p);
             }
