@@ -22,15 +22,18 @@ I extracted the movement's logic and put them into separated classes including r
 
 ### (b) Pattern Analysis
 
-[Links to your merge requests](/put/links/here)
+https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/27
 
 > i. Identify one place where the State Pattern is present in the codebase. Do you think this is an appropriate use of the State Pattern?
 
-[Answer]
+State Pattern is used for player state, where the three child states of base, invincible and invisible implements the abstract class PlayerState. It is not an appropriate use of the State Pattern. First, there are a lot of empty methods that do nothing, especially there is an empty method in BaseState’s transition(), indicating the inheritance is not effective. Secondly, the states invincible and invisible do not transition into each other, making it unnecessary to use state pattern. Thirdly, the player class already handles the transition of “states”, making the state pattern unnecessary.
+
 
 > ii. (Option 1) If you answered that it was an appropriate use of the State Pattern, justify how the implementation relates to the key characteristics of the State Pattern.
 
 > (Option 2) If you answered that it was not an appropriate use of the State Pattern, refactor the code to improve the implementation. You may choose to improve the usage of the pattern, switch to a different design pattern, or remove the pattern entirely.
+
+ I replaced the state pattern with two boolean flags in the Player class to enable the functionality of state transfer and behaviour while making the design simpler.
 
 [Answer or brief explanation of your code]
 
