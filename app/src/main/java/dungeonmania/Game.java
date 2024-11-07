@@ -165,6 +165,7 @@ public class Game {
         }
 
         //add tick stuff here?
+        updateAllObservers();
 
         isInTick = false;
         nextTickSub.addAll(addingSub);
@@ -243,5 +244,9 @@ public class Game {
             }
 
         }
+    }
+
+    public void updateAllObservers() {
+        map.updateAllObservers();
     }
 }

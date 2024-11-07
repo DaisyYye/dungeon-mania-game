@@ -43,6 +43,9 @@ public class Wire extends Conductor implements Observer {
             }
         }
 
+        for (Observer o : getObservers()) {
+            o.update(map);
+        }
     }
 
     public void subscribeToAdj(GameMap map, Position p) {

@@ -135,8 +135,9 @@ public class EntityFactory {
         return new Sword(pos, swordAttack, swordDurability);
     }
 
-    public Bomb buildBomb(Position pos, String logic) {
+    public Bomb buildBomb(Position pos, JSONObject jsonEntity) {
         int bombRadius = config.optInt("bomb_radius", Bomb.DEFAULT_RADIUS);
+        String logic = (jsonEntity.optString("logic", null));
 
         // accounting for logic field and make a logical bomb
         if (logic != null) {
@@ -184,18 +185,28 @@ public class EntityFactory {
     // should this be a factory? IS is already a factory?
     // are the real factory the friends we made along the way?
     public LogicCondition findLogicCondition(String logic) {
-        switch (logic) {
-        case "and":
+        if (logic.equals("and")) {
             return new And();
-        case "or":
+        } else if (logic.equals("or")) {
             return new Or();
-        case "xor":
+        } else if (logic.equals("xor")) {
             return new Xor();
-        case "co_and":
+        } else if (logic.equals("co_and")) {
             return new CoAnd();
-        default:
-            return null;
         }
+        // switch (logic) {
+        // case "and":
+        //     return new And();
+        // case "or":
+        //     return new Or();
+        // case "xor":
+        //     return new Xor();
+        // case "co_and":
+        //     return new CoAnd();
+        // default:
+        //     return null;
+        // }
+        return null;
     }
 
     private Entity constructEntity(JSONObject jsonEntity, JSONObject config) {
@@ -225,7 +236,7 @@ public class EntityFactory {
         case "arrow":
             return new Arrow(pos);
         case "bomb":
-            return buildBomb(pos, jsonEntity.getString("logic"));
+            return buildBomb(pos, jsonEntity);
         case "invisibility_potion":
             return buildInvisibilityPotion(pos);
         case "invincibility_potion":
@@ -248,10 +259,11 @@ public class EntityFactory {
             return buildMidnightArmour();
         case "light_bulb_off": //or light_bulb_off but im not god so who knows
             return buildLightBulb(pos, jsonEntity.getString("logic")); //logic entitity
+        // return new SunStone(pos);
         case "wire":
             return new Wire(pos); // conductur
         case "switch_door":
-            return buildSwitchDoor(pos, jsonEntity.getString("logic")); // logic entity
+            return buildSwitchDoor(pos, jsonEntity.optString("logic", null)); // logic entity
         default:
             throw new IllegalArgumentException(
                     String.format("Failed to recognise '%s' entity in EntityFactory", jsonEntity.getString("type")));

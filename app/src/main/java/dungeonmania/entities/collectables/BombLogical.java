@@ -19,6 +19,7 @@ public class BombLogical extends Bomb implements LogicEntity {
     public BombLogical(Position position, int radius, LogicCondition logic) {
         super(position, radius);
         setState(new BombSpawnedState(this));
+        setLogicCondition(logic);
     }
 
     public void setLogicCondition(LogicCondition logic) {

@@ -12,7 +12,6 @@ import dungeonmania.entities.SwitchDoor;
 public class NameConverter {
     public static String toSnakeCase(Entity entity) {
         String nameBasic = toSnakeCase(entity.getClass().getSimpleName());
-        System.err.println("ooo");
         if (entity instanceof Portal) {
             String color = "_" + ((Portal) entity).getColor().toLowerCase();
             return nameBasic + color;
@@ -30,11 +29,8 @@ public class NameConverter {
 
         // to represent light_bulb_off and light_bulb_on
         if (entity instanceof LightBulb) {
-            System.err.println("dfs");
-            System.err.println("jere");
-
-            String on = ((LightBulb) entity).isActivated() ? "_on" : "_off";
-            return nameBasic + on;
+            String on = ((LightBulb) entity).isActivated() ? "light_bulb_on" : "light_bulb_off";
+            return on;
         }
         return nameBasic;
     }

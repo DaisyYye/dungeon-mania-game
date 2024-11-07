@@ -6,7 +6,7 @@ import java.util.List;
 import dungeonmania.map.GameMap;
 import dungeonmania.util.Position;
 
-public abstract class Conductor extends Entity implements Subject {
+public abstract class Conductor extends Entity implements ObserverSubject {
     private boolean activated;
     private int activationTick;
 
