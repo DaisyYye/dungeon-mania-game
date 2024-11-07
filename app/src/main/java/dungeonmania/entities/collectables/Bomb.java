@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import dungeonmania.entities.Entity;
+import dungeonmania.entities.Observer;
 import dungeonmania.entities.Player;
 import dungeonmania.entities.Switch;
 import dungeonmania.entities.collectables.bombState.BombInventoryState;
@@ -16,7 +17,7 @@ import dungeonmania.entities.collectables.bombState.BombState;
 import dungeonmania.entities.inventory.InventoryItem;
 import dungeonmania.map.GameMap;
 
-public class Bomb extends InventoryItem {
+public class Bomb extends InventoryItem implements Observer {
     public static final int DEFAULT_RADIUS = 1;
     private int radius;
     private BombState state;
@@ -56,7 +57,8 @@ public class Bomb extends InventoryItem {
         adjPosList.stream().forEach(node -> {
             List<Entity> entities = map.getEntities(node).stream().filter(e -> (e instanceof Switch))
                     .collect(Collectors.toList());
-            entities.stream().map(Switch.class::cast).forEach(s -> s.subscribe(this, map));
+            entities.stream().map(Switch.class::cast).forEach(s -> s.subscribe(this));
+            entities.stream().map(Switch.class::cast).forEach(s -> s.notifyObservers(map));
             entities.stream().map(Switch.class::cast).forEach(s -> this.subscribe(s));
         });
     }
@@ -77,6 +79,11 @@ public class Bomb extends InventoryItem {
                 map.destroyEntitiesOnPosition(i, j);
             }
         }
+    }
+
+    @Override
+    public void update(GameMap map) {
+        activate(map);
     }
 
 }

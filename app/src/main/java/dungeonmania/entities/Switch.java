@@ -9,25 +9,26 @@ import dungeonmania.util.Position;
 
 public class Switch extends Entity implements OverlappableEntity {
     private boolean activated;
-    private List<Bomb> bombs = new ArrayList<>();
+    private List<Observer> observers = new ArrayList<>();
 
     public Switch(Position position) {
         super(position.asLayer(Entity.ITEM_LAYER));
     }
 
     public void subscribe(Bomb b) {
-        bombs.add(b);
+        observers.add(b);
     }
 
-    public void subscribe(Bomb bomb, GameMap map) {
-        bombs.add(bomb);
-        if (activated) {
-            bomb.activate(map);
+    public void notifyObservers(GameMap map) {
+        for (Observer observer : observers) {
+            if (activated) {
+                observer.update(map);
+            }
         }
     }
 
     public void unsubscribe(Bomb b) {
-        bombs.remove(b);
+        observers.remove(b);
     }
 
     @Override
@@ -39,8 +40,8 @@ public class Switch extends Entity implements OverlappableEntity {
     public void onOverlap(GameMap map, Entity entity) {
         if (entity instanceof Boulder) {
             activated = true;
-            for (Bomb b : bombs) {
-                b.activate(map);
+            for (Observer observer : observers) {
+                observer.update(map);
             }
         }
     }
