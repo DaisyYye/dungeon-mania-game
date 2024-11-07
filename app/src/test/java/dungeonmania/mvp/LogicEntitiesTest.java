@@ -80,7 +80,7 @@ public class LogicEntitiesTest {
     }
 
     @Test
-    @Tag("20-4")
+    @Tag("20-5")
     @DisplayName("Test multiple switches powering a component, it will remain activated as long as there is a current")
     public void multipleSwitchesRemainActivitaed() {
         DungeonManiaController dmc;
@@ -91,10 +91,29 @@ public class LogicEntitiesTest {
         // the component will remain activated if there is still current that can reach it.
     }
 
-    // If the source of power for a logical component has been switched off or destroyed,
-    //  then the logical component will be deactivated.
+    @Test
+    @Tag("20-6")
+    @DisplayName("Test multiple switches powering a component, it will remain activated as long as there is a current")
+    public void sourcePowerDestroyed() {
+        DungeonManiaController dmc;
+        dmc = new DungeonManiaController();
+        DungeonResponse res = dmc.newGame("d_LogicSwitchesTest_multipleSwitchesRemainActivitaed",
+                "c_LogicSwitchesTest_multipleSwitchesRemainActivitaed");
+        // If the source of power for a logical component has been switched off or destroyed,
+        //  then the logical component will be deactivated.
+    }
 
-    // Any other entities do not have conductive or logical behaviours when placed next to a conducting wire or switch.
+    @Test
+    @Tag("20-7")
+    @DisplayName("Test multiple switches powering a component, it will remain activated as long as there is a current")
+    public void nonLogicEntitiesDontInteract() {
+        DungeonManiaController dmc;
+        dmc = new DungeonManiaController();
+        DungeonResponse res = dmc.newGame("d_LogicSwitchesTest_multipleSwitchesRemainActivitaed",
+                "c_LogicSwitchesTest_multipleSwitchesRemainActivitaed");
+        // Any other entities do not have conductive or logical behaviours
+        //  when placed next to a conducting wire or switch.
+    }
 
     private Position getPlayerPos(DungeonResponse res) {
         return TestUtils.getEntities(res, "player").get(0).getPosition();
