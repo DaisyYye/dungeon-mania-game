@@ -1,11 +1,10 @@
 package dungeonmania.entities.buildables;
 
-import dungeonmania.battles.BattleStatistics;
-import dungeonmania.entities.Player;
+import dungeonmania.Game;
 
 public class MidnightArmour extends Buildable {
-    private int attack;
-    private int defense;
+    private double attack;
+    private double defense;
 
     public MidnightArmour(int attack, int defense) {
         super(null);
@@ -13,14 +12,17 @@ public class MidnightArmour extends Buildable {
         this.defense = defense;
     }
 
-    public void use(Player player) {
-        BattleStatistics currentStats = player.getBattleStatistics();
+    public double getAttack() {
+        return attack;
+    }
 
-        BattleStatistics newStats = new BattleStatistics(currentStats.getHealth(), currentStats.getAttack() + attack,
-                currentStats.getDefence() + defense, currentStats.getMagnifier(), currentStats.getReducer(),
-                currentStats.isInvincible(), currentStats.isEnabled());
+    public double getDefense() {
+        return defense;
+    }
 
-        player.setBattleStatistics(newStats);
+    @Override
+    public void use(Game game) {
+        game.getPlayer().wear(this);
     }
 
 }
