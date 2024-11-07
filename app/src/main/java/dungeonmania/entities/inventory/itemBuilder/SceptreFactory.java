@@ -39,6 +39,7 @@ public class SceptreFactory implements BuildItem {
 
             inventory.removeFirstN(SunStone.class, 1);
         }
+
         return factory.buildSceptre();
     }
 
