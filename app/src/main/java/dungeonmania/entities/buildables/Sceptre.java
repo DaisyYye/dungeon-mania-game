@@ -1,9 +1,8 @@
 package dungeonmania.entities.buildables;
 
 import dungeonmania.Game;
-import dungeonmania.entities.collectables.Useable;
 
-public class Sceptre extends Buildable implements Useable {
+public class Sceptre extends Buildable {
     private int duration;
     private boolean active;
 
