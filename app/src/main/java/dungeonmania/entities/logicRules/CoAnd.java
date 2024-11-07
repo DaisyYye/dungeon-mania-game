@@ -1,44 +1,57 @@
 package dungeonmania.entities.logicRules;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
-import dungeonmania.Game;
+import dungeonmania.entities.Conductor;
 import dungeonmania.entities.Entity;
-import dungeonmania.entities.LogicConductor;
 import dungeonmania.entities.LogicEntity;
+import dungeonmania.map.GameMap;
+import dungeonmania.util.Position;
 
 public class CoAnd implements LogicCondition {
-    //the entity will only be activated if there are 2 or more cardinally adjacent activated conductors, which are all activated on the same tick, e.g. 
-    //if a switch activates two wires that are both cardinally adjacent to a logical entity with the CO_AND condition, it should be activated.
-    public List<Entity> cardinallyAdjacentEntities = new ArrayList<>();
-    public int activeConductors = 0;
+    //the entity will only be activated if there are 2 or more cardinally adjacent activated conductors, which are
+    //all activated on the same tick, e.g.
+    //if a switch activates two wires that are both cardinally adjacent to a logical entity with
+    //the CO_AND condition, it should be activated
+    private int activeConductors = 0;
+
+    public List<Conductor> findNeighbours(LogicEntity entity, GameMap map) {
+        List<Conductor> allConductors = map.getEntities(Conductor.class);
+        List<Conductor> adjConductors = new ArrayList<>();
+
+        for (Conductor conductor : allConductors) {
+            if (Position.isAdjacent(conductor.getPosition(), ((Entity) entity).getPosition())) {
+                adjConductors.add(conductor);
+            }
+        }
+
+        return adjConductors;
+    }
 
     @Override
+    public boolean updatedBooleanCondition(LogicEntity entity, GameMap map) {
+        List<Conductor> cardinallyAdjacentEntities = findNeighbours(entity, map);
 
-    public boolean hasActivatedCondition(LogicEntity entity, Game game) {
         if (cardinallyAdjacentEntities.size() < 2) {
             return false;
         }
 
-        List<LogicConductor> conductors = new ArrayList<>();
+        Map<Integer, Integer> tickCount = new HashMap<>();
 
-        for (Entity e : cardinallyAdjacentEntities) {
-            if (e instanceof LogicConductor) {
-                if ((LogicConductor e).isActivated()) {
-                    conductors.add(e);
-                    activeConductors++;
-                }
+        for (Conductor conductor : cardinallyAdjacentEntities) {
+            if (conductor.isActivated()) {
+                int tick = conductor.getActivationTick();
+                tickCount.put(tick, tickCount.getOrDefault(tick, 0) + 1);
             }
         }
 
-        for (LogicConductor e : conductors) {
-            conductors.stream().filter(x -> x.getActivationTick()).allMatch(e.getActivationTick());
-
-            if (conductors.size() >= 2) {
+        for (int count : tickCount.values()) {
+            if (count >= 2) {
                 return true;
             }
-
         }
 
         return false;

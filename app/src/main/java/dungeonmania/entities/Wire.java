@@ -2,16 +2,13 @@ package dungeonmania.entities;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
-import dungeonmania.entities.collectables.Bomb;
-// import dungeonmania.entities.collectables.Bomb;
 import dungeonmania.map.GameMap;
 import dungeonmania.util.Position;
 
 public class Wire extends Conductor implements Observer {
-    // private boolean activated;
-    // private List<Bomb> bombs = new ArrayList<>();
-    private List<Conductor> neighbours = new ArrayList<>();
+    private List<Conductor> subs = new ArrayList<>();
 
     public Wire(Position position) {
         super(position.asLayer(Entity.ITEM_LAYER));
@@ -19,32 +16,70 @@ public class Wire extends Conductor implements Observer {
     }
 
     public List<Conductor> findNeighbours(GameMap map) {
-        neighbours = map.getEntities(Conductor.class);
+        List<Conductor> allConductors = map.getEntities(Conductor.class);
+        List<Conductor> adjConductors = new ArrayList<>();
 
-        List<Conductor> neighboursTemp = new ArrayList<>();
-
-        for (Conductor c : neighbours) {
-            if (Position.isAdjacent(c.getPosition(), getPosition())) {
-                neighboursTemp.add(c);
+        for (Conductor conductor : allConductors) {
+            if (Position.isAdjacent(conductor.getPosition(), getPosition())) {
+                adjConductors.add(conductor);
             }
         }
 
-        neighbours = neighboursTemp;
-
-        return neighbours;
-    }
-
-    public void activateWire() {
-        for (Conductor c : neighbours) {
-            if (c.isActivated()) {
-                setActivated(true);
-                return;
-            }
-        }
+        return adjConductors;
     }
 
     @Override
     public boolean canMoveOnto(GameMap map, Entity entity) {
         return true;
     }
+
+    @Override
+    public void update(GameMap map) {
+        List<Conductor> adjConductors = findNeighbours(map);
+
+        for (Conductor c : adjConductors) {
+            if (c.isActivated()) {
+                setActivated(true);
+            }
+        }
+
+    }
+
+    public void subscribeToAdj(GameMap map, Position p) {
+        List<Position> adjPosList = getPosition().getCardinallyAdjacentPositions();
+        adjPosList.stream().forEach(node -> {
+            List<Entity> entities = map.getEntities(node).stream().filter(e -> (e instanceof Conductor))
+                    .collect(Collectors.toList());
+            entities.stream().map(Conductor.class::cast).forEach(s -> s.subscribe(this));
+            entities.stream().map(Conductor.class::cast).forEach(s -> s.notifyObservers(map));
+            entities.stream().map(Conductor.class::cast).forEach(s -> this.subscribe(s));
+        });
+    }
+
+    public void subscribe(Conductor conductor) {
+        subs.add(conductor);
+    }
+
+    public List<Conductor> getSubscribers() {
+        return subs;
+    }
+
+    // @Override
+    // public void subscribe(Observer observer) {
+    //     observers.add(observer);
+    // }
+
+    // @Override
+    // public void unsubscribe(Observer observer) {
+    //     observers.remove(observer);
+    // }
+
+    // @Override
+    // public void notifyObservers(GameMap map) {
+    //     for (Observer observer : observers) {
+    //         if (isActivated()) {
+    //             observer.update(map);
+    //         }
+    //     }
+    // }
 }

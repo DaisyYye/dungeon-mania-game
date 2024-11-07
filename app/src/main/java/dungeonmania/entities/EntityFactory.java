@@ -135,13 +135,12 @@ public class EntityFactory {
         return new Sword(pos, swordAttack, swordDurability);
     }
 
-    public Bomb buildBomb(Position pos) {
+    public Bomb buildBomb(Position pos, String logic) {
         int bombRadius = config.optInt("bomb_radius", Bomb.DEFAULT_RADIUS);
 
         // accounting for logic field and make a logical bomb
-        if (config.optString("logic") != null) {
-            LogicCondition logic = findLogicCondition(config.optString("logic"));
-            return new BombLogical(pos, bombRadius, logic);
+        if (logic != null) {
+            return new BombLogical(pos, bombRadius, findLogicCondition(logic));
         } else {
             return new Bomb(pos, bombRadius);
         }
@@ -170,16 +169,14 @@ public class EntityFactory {
         return new MidnightArmour(attack, defense);
     }
 
-    public LightBulb buildLightBulb(Position pos) {
-        LogicCondition logic = findLogicCondition(config.optString("logic"));
-        return new LightBulb(pos, logic);
+    public LightBulb buildLightBulb(Position pos, String logic) {
+        return new LightBulb(pos, findLogicCondition(logic));
         // String logic = config.optString("logic");
         // return new LightBulb(pos, logic);
     }
 
-    public SwitchDoor buildSwitchDoor(Position pos) {
-        LogicCondition logic = findLogicCondition(config.optString("logic"));
-        return new SwitchDoor(pos, logic);
+    public SwitchDoor buildSwitchDoor(Position pos, String logic) {
+        return new SwitchDoor(pos, findLogicCondition(logic));
         // String logic = config.optString("logic");
         // return new SwitchDoor(pos, logic);
     }
@@ -228,7 +225,7 @@ public class EntityFactory {
         case "arrow":
             return new Arrow(pos);
         case "bomb":
-            return buildBomb(pos); //I hate you specificially
+            return buildBomb(pos, jsonEntity.getString("logic"));
         case "invisibility_potion":
             return buildInvisibilityPotion(pos);
         case "invincibility_potion":
@@ -249,12 +246,12 @@ public class EntityFactory {
             return buildSceptre();
         case "midnight_armour":
             return buildMidnightArmour();
-        case "light_bulb": //or light_bulb_off but im not god so who knows
-            return buildLightBulb(pos); //logic entitity 
+        case "light_bulb_off": //or light_bulb_off but im not god so who knows
+            return buildLightBulb(pos, jsonEntity.getString("logic")); //logic entitity
         case "wire":
-            return new Wire(pos); // conductur 
+            return new Wire(pos); // conductur
         case "switch_door":
-            return buildSwitchDoor(pos); // logic entity 
+            return buildSwitchDoor(pos, jsonEntity.getString("logic")); // logic entity
         default:
             throw new IllegalArgumentException(
                     String.format("Failed to recognise '%s' entity in EntityFactory", jsonEntity.getString("type")));

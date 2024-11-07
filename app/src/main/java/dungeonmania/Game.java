@@ -163,6 +163,9 @@ public class Game {
         if (sceptre != null && sceptre.isActive()) {
             sceptre.tick(this);
         }
+
+        //add tick stuff here?
+
         isInTick = false;
         nextTickSub.addAll(addingSub);
         addingSub = new PriorityQueue<>();

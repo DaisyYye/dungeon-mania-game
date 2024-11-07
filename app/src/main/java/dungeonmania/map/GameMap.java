@@ -8,14 +8,20 @@ import java.util.PriorityQueue;
 import java.util.stream.Collectors;
 
 import dungeonmania.Game;
+import dungeonmania.entities.Conductor;
 import dungeonmania.entities.Destroyable;
 import dungeonmania.entities.Entity;
+import dungeonmania.entities.LightBulb;
+import dungeonmania.entities.LogicEntity;
 import dungeonmania.entities.OverlappableEntity;
 import dungeonmania.entities.Player;
 import dungeonmania.entities.Portal;
 import dungeonmania.entities.PotionListener;
 import dungeonmania.entities.Switch;
+import dungeonmania.entities.SwitchDoor;
+import dungeonmania.entities.Wire;
 import dungeonmania.entities.collectables.Bomb;
+import dungeonmania.entities.collectables.BombLogical;
 import dungeonmania.entities.enemies.Enemy;
 import dungeonmania.entities.enemies.ZombieToast;
 import dungeonmania.entities.enemies.ZombieToastSpawner;
@@ -44,16 +50,32 @@ public class GameMap {
     }
 
     private void initRegisterBombsAndSwitches() {
-        List<Bomb> bombs = getEntities(Bomb.class);
+        // List<Bomb> bombs = getEntities(Bomb.class);
         List<Switch> switchs = getEntities(Switch.class);
-        for (Bomb b : bombs) {
+        List<Wire> wires = getEntities(Wire.class);
+        // List<LightBulb> lightBulbs = getEntities(LightBulb.class);
+        // List<SwitchDoor> switchDoors = getEntities(SwitchDoor.class);
+        // List<BombLogical> bombLogicals = getEntities(BombLogical.class); 
+        List<Conductor> conductors = getEntities(Conductor.class);
+        List<LogicEntity> logicEntities = getEntities(LogicEntity.class);
+        // for (Bomb b : bombs) {
+        //     for (Switch s : switchs) {
+        //         if (Position.isAdjacent(b.getPosition(), s.getPosition())) {
+        //             b.subscribe(s);
+        //             s.subscribe(b);
+        //         }
+        //     }
+        // }
+
+        for (Wire w : wires) {
             for (Switch s : switchs) {
-                if (Position.isAdjacent(b.getPosition(), s.getPosition())) {
-                    b.subscribe(s);
-                    s.subscribe(b);
+                if (Position.isAdjacent(w.getPosition(), s.getPosition())) {
+                    w.subscribe(s);
+                    s.subscribe(w);
                 }
             }
         }
+
     }
 
     // Pair up portals if there's any
