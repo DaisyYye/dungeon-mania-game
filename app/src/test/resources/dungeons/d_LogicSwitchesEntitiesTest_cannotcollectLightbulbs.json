@@ -9,7 +9,7 @@
             "x": 1,
             "y": 0,
             "type": "light_bulb_off",
-            "logic": "and"
+            "logic": "or"
         }
     ],
     "goal-condition": {

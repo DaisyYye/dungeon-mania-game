@@ -53,7 +53,8 @@
         {
             "x": 5,
             "y": 1,
-            "type": "light_bulb_off"
+            "type": "light_bulb_off",
+            "logic": "or"
         }
     ],
     "goal-condition": {

@@ -23,7 +23,8 @@
         {
             "x": 1,
             "y": 1,
-            "type": "switch_door"
+            "type": "switch_door",
+            "logic": "or"
         },
         {
             "x": 2,
@@ -78,7 +79,8 @@
         {
             "x": 6,
             "y": 2,
-            "type": "light_bulb_off"
+            "type": "light_bulb_off",
+            "logic": "or"
         }
     ],
     "goal-condition": {
