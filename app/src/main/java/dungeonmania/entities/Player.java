@@ -81,7 +81,7 @@ public class Player extends Entity implements OverlappableEntity, Battleable {
     }
 
     public boolean build(String entity, EntityFactory factory) {
-        InventoryItem item = inventory.checkBuildCriteria(this, true, entity.equals("shield"), factory);
+        InventoryItem item = inventory.checkBuildCriteria(entity, this, true, entity.equals("shield"), factory);
         if (item == null)
             return false;
         return inventory.add(item);
