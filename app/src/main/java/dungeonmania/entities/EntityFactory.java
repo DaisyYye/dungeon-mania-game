@@ -7,6 +7,11 @@ import dungeonmania.entities.buildables.Sceptre;
 import dungeonmania.entities.buildables.Shield;
 import dungeonmania.entities.collectables.*;
 import dungeonmania.entities.enemies.*;
+import dungeonmania.entities.logicRules.And;
+import dungeonmania.entities.logicRules.CoAnd;
+import dungeonmania.entities.logicRules.LogicCondition;
+import dungeonmania.entities.logicRules.Or;
+import dungeonmania.entities.logicRules.Xor;
 import dungeonmania.map.GameMap;
 import dungeonmania.entities.collectables.potions.InvincibilityPotion;
 import dungeonmania.entities.collectables.potions.InvisibilityPotion;
@@ -132,7 +137,14 @@ public class EntityFactory {
 
     public Bomb buildBomb(Position pos) {
         int bombRadius = config.optInt("bomb_radius", Bomb.DEFAULT_RADIUS);
-        return new Bomb(pos, bombRadius);
+
+        // accounting for logic field and make a logical bomb
+        if (config.optString("logic") != null) {
+            LogicCondition logic = findLogicCondition(config.optString("logic"));
+            return new BombLogical(pos, bombRadius, logic);
+        } else {
+            return new Bomb(pos, bombRadius);
+        }
     }
 
     public InvincibilityPotion buildInvincibilityPotion(Position pos) {
@@ -158,6 +170,37 @@ public class EntityFactory {
         return new MidnightArmour(attack, defense);
     }
 
+    public LightBulb buildLightBulb(Position pos) {
+        LogicCondition logic = findLogicCondition(config.optString("logic"));
+        return new LightBulb(pos, logic);
+        // String logic = config.optString("logic");
+        // return new LightBulb(pos, logic);
+    }
+
+    public SwitchDoor buildSwitchDoor(Position pos) {
+        LogicCondition logic = findLogicCondition(config.optString("logic"));
+        return new SwitchDoor(pos, logic);
+        // String logic = config.optString("logic");
+        // return new SwitchDoor(pos, logic);
+    }
+
+    // should this be a factory? IS is already a factory?
+    // are the real factory the friends we made along the way?
+    public LogicCondition findLogicCondition(String logic) {
+        switch (logic) {
+        case "and":
+            return new And();
+        case "or":
+            return new Or();
+        case "xor":
+            return new Xor();
+        case "co_and":
+            return new CoAnd();
+        default:
+            return null;
+        }
+    }
+
     private Entity constructEntity(JSONObject jsonEntity, JSONObject config) {
         Position pos = new Position(jsonEntity.getInt("x"), jsonEntity.getInt("y"));
 
@@ -175,7 +218,7 @@ public class EntityFactory {
         case "boulder":
             return new Boulder(pos);
         case "switch":
-            return new Switch(pos);
+            return new Switch(pos); //conductor
         case "exit":
             return new Exit(pos);
         case "treasure":
@@ -185,7 +228,7 @@ public class EntityFactory {
         case "arrow":
             return new Arrow(pos);
         case "bomb":
-            return buildBomb(pos);
+            return buildBomb(pos); //I hate you specificially
         case "invisibility_potion":
             return buildInvisibilityPotion(pos);
         case "invincibility_potion":
@@ -206,6 +249,12 @@ public class EntityFactory {
             return buildSceptre();
         case "midnight_armour":
             return buildMidnightArmour();
+        case "light_bulb": //or light_bulb_off but im not god so who knows
+            return buildLightBulb(pos); //logic entitity 
+        case "wire":
+            return new Wire(pos); // conductur 
+        case "switch_door":
+            return buildSwitchDoor(pos); // logic entity 
         default:
             throw new IllegalArgumentException(
                     String.format("Failed to recognise '%s' entity in EntityFactory", jsonEntity.getString("type")));

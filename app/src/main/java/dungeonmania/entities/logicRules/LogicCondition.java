@@ -4,5 +4,6 @@ import dungeonmania.Game;
 import dungeonmania.entities.LogicEntity;
 
 public interface LogicCondition {
-    Boolean logicRulesCondition(LogicEntity entity, Game game);
+    boolean hasActivatedCondition(LogicEntity entity, Game game); //why no public abstract?
+                                                                  //idk but no in lab so
 }

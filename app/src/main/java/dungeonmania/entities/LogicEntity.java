@@ -1,5 +1,9 @@
 package dungeonmania.entities;
 
-public interface LogicEntity {
+import dungeonmania.Game;
 
+public interface LogicEntity {
+    public abstract void updateActivationCondition(Game game);
+
+    public abstract boolean isActivated();
 }
