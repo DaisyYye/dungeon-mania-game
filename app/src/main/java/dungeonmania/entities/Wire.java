@@ -23,6 +23,7 @@ public class Wire extends Conductor implements Observer {
         for (Conductor c : adjConductors) {
             if (c.isActivated() && !(this.isActivated()) && c != this) {
                 setActivated(true, map.getGame().getTick());
+                updateWireLine(map);
             }
         }
 
@@ -35,9 +36,20 @@ public class Wire extends Conductor implements Observer {
         List<Wire> adjConductors = findNeighbours(map).stream().filter(Wire.class::isInstance).map(Wire.class::cast)
                 .toList();
 
-        for (Wire c : adjConductors) {
-            if (c.isActivated() && !(this.isActivated()) && c != this) {
-                setActivated(true, map.getGame().getTick());
+        if (!this.isActivated()) {
+            for (Wire neighbor : adjConductors) {
+                if (neighbor.isActivated()) {
+                    setActivated(true, map.getGame().getTick());
+                    break;
+                }
+            }
+        }
+
+        if (this.isActivated()) {
+            for (Wire neighbor : adjConductors) {
+                if (!neighbor.isActivated()) {
+                    neighbor.updateWireLine(map);
+                }
             }
         }
     }

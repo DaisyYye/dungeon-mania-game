@@ -53,5 +53,8 @@ public class BombLogical extends Bomb implements LogicEntity {
     @Override
     public void update(GameMap map) {
         this.activated = logicCondition.updatedBooleanCondition(this, map);
+        if (isActivated()) {
+            this.activate(map);
+        }
     }
 }

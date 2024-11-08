@@ -175,6 +175,34 @@ public class LogicalRulesTest {
 
     }
 
+    @Test
+    @Tag("21-5")
+    @DisplayName("Test logic of an AND logical bomb")
+    public void logicalANDBomb() {
+        DungeonManiaController dmc;
+        dmc = new DungeonManiaController();
+        DungeonResponse res = dmc.newGame("d_LogicalRulesTest_ANDBomb", "c_LogicalRulesTest_ANDBomb");
+        assertEquals(1, TestUtils.getEntities(res, "bomb").size());
+
+        // Player moves boulder to activate switch 1
+        res = dmc.tick(Direction.RIGHT);
+
+        // AND bomb didnt explode
+        assertEquals(1, TestUtils.getEntities(res, "bomb").size());
+        assertEquals(1, TestUtils.getEntities(res, "wall").size());
+
+        // Player moves aonther boulder to activate switch 2
+        res = dmc.tick(Direction.LEFT);
+        res = dmc.tick(Direction.DOWN);
+        res = dmc.tick(Direction.RIGHT);
+
+        // Condition met, AND bomb explode
+        assertEquals(0, TestUtils.getEntities(res, "bomb").size());
+        assertEquals(0, TestUtils.getEntities(res, "wall").size());
+        assertEquals(1, TestUtils.getEntities(res, "player").size());
+
+    }
+
     private Position getPlayerPos(DungeonResponse res) {
         return TestUtils.getEntities(res, "player").get(0).getPosition();
     }
