@@ -33,17 +33,6 @@ public class LogicEntitiesTest {
 
         // light bulb is on
         assertEquals(1, TestUtils.getEntities(res, "light_bulb_on").size());
-
-        // // Player moves boulder off the switch
-        // res = dmc.tick(Direction.UP);
-        // res = dmc.tick(Direction.RIGHT);
-        // res = dmc.tick(Direction.DOWN);
-        // res = dmc.tick(Direction.DOWN);
-
-        // assertFalse(boulderAt(res, 2, 0));
-
-        // // light bulb is off
-        // assertEquals(1, TestUtils.getEntities(res, "light_bulb_off").size());
     }
 
     @Test
