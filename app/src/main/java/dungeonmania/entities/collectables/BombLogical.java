@@ -35,6 +35,7 @@ public class BombLogical extends Bomb implements LogicEntity {
         update(map);
     }
 
+    @Override
     public void subscribeToAdj(GameMap map, Position p) {
         List<Position> adjPosList = getPosition().getCardinallyAdjacentPositions();
         adjPosList.stream().forEach(node -> {
