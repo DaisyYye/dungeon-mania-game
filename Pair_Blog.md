@@ -212,6 +212,7 @@ Test building a shield with Treasuer preferred before sunstone
 https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/29
 https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/30
 https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/32
+https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/33
 
 **Assumptions**
 
