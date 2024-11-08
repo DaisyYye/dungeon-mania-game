@@ -172,18 +172,12 @@ public class EntityFactory {
 
     public LightBulb buildLightBulb(Position pos, String logic) {
         return new LightBulb(pos, findLogicCondition(logic));
-        // String logic = config.optString("logic");
-        // return new LightBulb(pos, logic);
     }
 
     public SwitchDoor buildSwitchDoor(Position pos, String logic) {
         return new SwitchDoor(pos, findLogicCondition(logic));
-        // String logic = config.optString("logic");
-        // return new SwitchDoor(pos, logic);
     }
 
-    // should this be a factory? IS is already a factory?
-    // are the real factory the friends we made along the way?
     public LogicCondition findLogicCondition(String logic) {
         if (logic.equals("and")) {
             return new And();
@@ -194,18 +188,6 @@ public class EntityFactory {
         } else if (logic.equals("co_and")) {
             return new CoAnd();
         }
-        // switch (logic) {
-        // case "and":
-        //     return new And();
-        // case "or":
-        //     return new Or();
-        // case "xor":
-        //     return new Xor();
-        // case "co_and":
-        //     return new CoAnd();
-        // default:
-        //     return null;
-        // }
         return null;
     }
 
@@ -226,7 +208,7 @@ public class EntityFactory {
         case "boulder":
             return new Boulder(pos);
         case "switch":
-            return new Switch(pos); //conductor
+            return new Switch(pos);
         case "exit":
             return new Exit(pos);
         case "treasure":
@@ -257,13 +239,12 @@ public class EntityFactory {
             return buildSceptre();
         case "midnight_armour":
             return buildMidnightArmour();
-        case "light_bulb_off": //or light_bulb_off but im not god so who knows
-            return buildLightBulb(pos, jsonEntity.getString("logic")); //logic entitity
-        // return new SunStone(pos);
+        case "light_bulb_off":
+            return buildLightBulb(pos, jsonEntity.getString("logic"));
         case "wire":
-            return new Wire(pos); // conductur
+            return new Wire(pos);
         case "switch_door":
-            return buildSwitchDoor(pos, jsonEntity.optString("logic", null)); // logic entity
+            return buildSwitchDoor(pos, jsonEntity.optString("logic", null));
         default:
             throw new IllegalArgumentException(
                     String.format("Failed to recognise '%s' entity in EntityFactory", jsonEntity.getString("type")));
