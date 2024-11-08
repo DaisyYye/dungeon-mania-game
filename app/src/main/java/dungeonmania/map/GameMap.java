@@ -8,14 +8,20 @@ import java.util.PriorityQueue;
 import java.util.stream.Collectors;
 
 import dungeonmania.Game;
+import dungeonmania.entities.Conductor;
 import dungeonmania.entities.Destroyable;
 import dungeonmania.entities.Entity;
+import dungeonmania.entities.LightBulb;
+import dungeonmania.entities.ObserverSubject;
 import dungeonmania.entities.OverlappableEntity;
 import dungeonmania.entities.Player;
 import dungeonmania.entities.Portal;
 import dungeonmania.entities.PotionListener;
 import dungeonmania.entities.Switch;
+import dungeonmania.entities.SwitchDoor;
+import dungeonmania.entities.Wire;
 import dungeonmania.entities.collectables.Bomb;
+import dungeonmania.entities.collectables.BombLogical;
 import dungeonmania.entities.enemies.Enemy;
 import dungeonmania.entities.enemies.ZombieToast;
 import dungeonmania.entities.enemies.ZombieToastSpawner;
@@ -46,6 +52,11 @@ public class GameMap {
     private void initRegisterBombsAndSwitches() {
         List<Bomb> bombs = getEntities(Bomb.class);
         List<Switch> switchs = getEntities(Switch.class);
+        List<Wire> wires = getEntities(Wire.class);
+        List<LightBulb> lightBulbs = getEntities(LightBulb.class);
+        List<SwitchDoor> switchDoors = getEntities(SwitchDoor.class);
+        List<BombLogical> bombLogicals = getEntities(BombLogical.class);
+        List<Conductor> conductors = getEntities(Conductor.class);
         for (Bomb b : bombs) {
             for (Switch s : switchs) {
                 if (Position.isAdjacent(b.getPosition(), s.getPosition())) {
@@ -54,6 +65,37 @@ public class GameMap {
                 }
             }
         }
+
+        for (Wire w : wires) {
+            for (Switch s : switchs) {
+                if (Position.isAdjacent(w.getPosition(), s.getPosition())) {
+                    w.subscribe(s);
+                    s.subscribe(w);
+                }
+            }
+        }
+
+        for (Conductor w : conductors) {
+            for (SwitchDoor s : switchDoors) {
+                if (Position.isAdjacent(w.getPosition(), s.getPosition())) {
+                    w.subscribe(s);
+                    s.subscribe(w);
+                }
+            }
+            for (BombLogical s : bombLogicals) {
+                if (Position.isAdjacent(w.getPosition(), s.getPosition())) {
+                    w.subscribe(s);
+                    s.subscribe(w);
+                }
+            }
+            for (LightBulb s : lightBulbs) {
+                if (Position.isAdjacent(w.getPosition(), s.getPosition())) {
+                    w.subscribe(s);
+                    s.subscribe(w);
+                }
+            }
+        }
+
     }
 
     // Pair up portals if there's any
@@ -298,5 +340,16 @@ public class GameMap {
             }
         }
         return false;
+    }
+
+    public void updateAllObservers() {
+        for (Entity e : getEntities()) {
+            if (e instanceof ObserverSubject) {
+                ((ObserverSubject) e).notifyObservers(this);
+            }
+            if (e instanceof dungeonmania.entities.Observer && !(e instanceof Bomb)) {
+                ((dungeonmania.entities.Observer) e).update(this);
+            }
+        }
     }
 }

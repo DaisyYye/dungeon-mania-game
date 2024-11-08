@@ -47,7 +47,6 @@ public class MidnightArmourTest {
     public void buildMidnightArmour() {
         DungeonManiaController dmc = new DungeonManiaController();
         DungeonResponse res = dmc.newGame("d_dMidnightArmourTest_canbuild", "c_dMidnightArmourTest_canbuild");
-        String config = "c_dMidnightArmourTest_canbuild";
         // crafted with (1 sword + 1 sun stone) if there are no zombies currently in the dungeon.
         // Pick up Sword
         res = dmc.tick(Direction.RIGHT);

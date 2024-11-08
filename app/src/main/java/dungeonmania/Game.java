@@ -163,6 +163,9 @@ public class Game {
         if (sceptre != null && sceptre.isActive()) {
             sceptre.tick(this);
         }
+
+        updateAllObservers();
+
         isInTick = false;
         nextTickSub.addAll(addingSub);
         addingSub = new PriorityQueue<>();
@@ -240,5 +243,9 @@ public class Game {
             }
 
         }
+    }
+
+    public void updateAllObservers() {
+        map.updateAllObservers();
     }
 }

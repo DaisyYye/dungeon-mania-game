@@ -2,15 +2,12 @@ package dungeonmania.mvp;
 
 import dungeonmania.DungeonManiaController;
 import dungeonmania.response.models.DungeonResponse;
-import dungeonmania.response.models.EntityResponse;
 import dungeonmania.util.Direction;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
-
-import java.util.List;
 
 public class ComplexGoalsTest {
     @Test
@@ -179,7 +176,6 @@ public class ComplexGoalsTest {
         System.err.println(res.getGoals());
         assertTrue(TestUtils.getGoals(res).contains(":exit"));
         assertTrue(TestUtils.getGoals(res).contains(":enemies"));
-        List<EntityResponse> entities = res.getEntities();
 
         res = dmc.tick(Direction.RIGHT);
 

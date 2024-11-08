@@ -33,6 +33,10 @@ public class GraphNodeFactory {
         case "sun_stone":
         case "sceptre":
         case "midnight_armour":
+        case "wire":
+        case "light_bulb_off":
+        case "light_bulb_on":
+        case "switch_door":
             return new GraphNode(factory.createEntity(jsonEntity));
         default:
             throw new IllegalArgumentException(
