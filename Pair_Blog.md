@@ -226,7 +226,7 @@ Multiple observers were used to update the activation signal.
 
 **Changes after review**
 
-The method we use to assign a logic condition to a logic entity can more accuratly be described as Factory Pattern and not Strategy Pattern. We added a new factory class and moved that creation logic there and called it in entityfactory.java 
+We noticed that our LogicEntity interface was empty and that all our logical entities implemented a common isActivated() function so we extracted it into the interface. We chose to not implement that into Conductor, even though it has that common method, Conductors have seperatly defined activation behaviour that we chose to leave seperate for simplicity.  
 
 **Test list**
 
