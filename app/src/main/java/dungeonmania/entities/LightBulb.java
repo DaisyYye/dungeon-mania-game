@@ -28,6 +28,7 @@ public class LightBulb extends Entity implements LogicEntity, Observer {
         return activated;
     }
 
+    @Override
     public void subscribe(Conductor s) {
         this.subs.add(s);
     }
