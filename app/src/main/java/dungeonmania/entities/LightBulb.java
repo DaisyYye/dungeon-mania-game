@@ -24,6 +24,7 @@ public class LightBulb extends Entity implements LogicEntity, Observer {
         this.logicCondition = logic;
     }
 
+    @Override
     public boolean isActivated() {
         return activated;
     }
