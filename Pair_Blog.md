@@ -228,8 +228,8 @@ Multiple observers were used to update the activation signal.
 
 **Changes after review**
 
-Extracted all methods common to LogicEntity including isActivated() and subscribeToAdj() into the previously empty interface.
-Refactored update behaviour of Wire to use recursion. The wire was previously unintentionally powering itself - incorrectly using adjacent wire signals to keep itself on. Recursion takes a switch's activation signal and propagates it through the wires.
+Extracted all methods common to LogicEntity including isActivated() and subscribeToAdj() into the previously empty interface in LogicEntity.java.
+Refactored update behaviour of Wire to use recursion. The wire was previously unintentionally powering itself - incorrectly using adjacent wire signals to keep itself on. Recursion takes a switch's activation signal and propagates it through the wires such that now the wire's activation is dependant on a switch.
 
 **Test list**
 
