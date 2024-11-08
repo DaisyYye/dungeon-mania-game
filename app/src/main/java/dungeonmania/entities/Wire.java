@@ -9,6 +9,7 @@ import dungeonmania.util.Position;
 
 public class Wire extends Conductor implements Observer {
     private List<Conductor> subs = new ArrayList<>();
+    private Wire nextWire;
 
     public Wire(Position position) {
         super(position.asLayer(Entity.ITEM_LAYER));
@@ -28,6 +29,20 @@ public class Wire extends Conductor implements Observer {
         return adjConductors;
     }
 
+    public void findNextWire(GameMap map) {
+        List<Conductor> adj = findNeighbours(map);
+        for (Conductor c : adj) {
+            if (c instanceof Wire && c != this) {
+                this.nextWire = ((Wire) c);
+                break;
+            }
+        }
+    }
+
+    public void setNextWire(Wire next) {
+        this.nextWire = next;
+    }
+
     @Override
     public boolean canMoveOnto(GameMap map, Entity entity) {
         return true;
@@ -37,11 +52,30 @@ public class Wire extends Conductor implements Observer {
     public void update(GameMap map) {
         List<Conductor> adjConductors = findNeighbours(map);
 
+        boolean wasActivated = isActivated();
         for (Conductor c : adjConductors) {
             if (c.isActivated()) {
                 setActivated(true);
+                break;
             }
         }
+
+        if (isActivated() && !wasActivated && nextWire != null) {
+            nextWire.setActivated(true);
+            nextWire.update(map);
+        }
+
+        // for (Conductor c : adjConductors) {
+        //     if (c.isActivated()) {
+        //         setActivated(true);
+        //     }
+        // }
+
+        // if (this.isActivated()) {
+        //     if (nextWire != null) {
+        //         nextWire.setActivated(true);
+        //     }
+        // }
 
         for (Observer o : getObservers()) {
             o.update(map);
