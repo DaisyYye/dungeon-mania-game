@@ -1,29 +1,29 @@
 {
     "entities": [
         {
-            "x": 4,
-            "y": 0,
-            "type": "wall"
+            "x": 1,
+            "y": 1,
+            "type": "player"
+        },
+        {
+            "x": 2,
+            "y": 1,
+            "type": "boulder"
+        },
+        {
+            "x": 3,
+            "y": 1,
+            "type": "switch"
         },
         {
             "x": 4,
             "y": 1,
-            "type": "wall"
-        },
-        {
-            "x": 0,
-            "y": 2,
-            "type": "player"
+            "type": "wire"
         },
         {
             "x": 2,
             "y": 2,
             "type": "boulder"
-        },
-        {
-            "x": 3,
-            "y": 2,
-            "type": "switch"
         },
         {
             "x": 4,
@@ -37,24 +37,19 @@
             "type": "treasure"
         },
         {
-            "x": 3,
-            "y": 3,
-            "type": "boulder"
-        },
-        {
-            "x": 4,
+            "x": 2,
             "y": 3,
             "type": "switch"
         },
         {
-            "x": 5,
+            "x": 3,
             "y": 3,
-            "type": "wall"
+            "type": "wire"
         },
         {
             "x": 4,
-            "y": 4,
-            "type": "wall"
+            "y": 3,
+            "type": "wire"
         }
     ],
     "goal-condition": {

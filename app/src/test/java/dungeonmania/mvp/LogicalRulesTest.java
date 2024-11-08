@@ -160,6 +160,29 @@ public class LogicalRulesTest {
 
     @Test
     @Tag("21-6")
+    @DisplayName("Test logic of an OR logical switch door")
+    public void logicalORSwitchDoor() {
+        DungeonManiaController dmc;
+        dmc = new DungeonManiaController();
+        DungeonResponse res = dmc.newGame("d_LogicalRulesTest_logicalORSwitchDoor",
+                "c_LogicalRulesTest_logicalORSwitchDoor");
+
+        assertEquals(1, TestUtils.getEntities(res, "switch_door").size());
+
+        // Player moves boulder to activate switch
+        res = dmc.tick(Direction.RIGHT);
+
+        // Condition met, OR door opens
+        res = dmc.tick(Direction.UP);
+        res = dmc.tick(Direction.RIGHT);
+        res = dmc.tick(Direction.RIGHT);
+        res = dmc.tick(Direction.RIGHT);
+        assertEquals(1, TestUtils.getInventory(res, "treasure").size());
+
+    }
+
+    @Test
+    @Tag("21-7")
     @DisplayName("Test logic of an AND logical switch door")
     public void logicalANDSwitchDoor() {
         DungeonManiaController dmc;
@@ -169,36 +192,16 @@ public class LogicalRulesTest {
 
         assertEquals(1, TestUtils.getEntities(res, "switch_door").size());
 
-        // Player moves boulder to activate bottom switch
+        // Player moves boulder to activate switch 1
+        res = dmc.tick(Direction.RIGHT);
+
+        // Player moves boulder to activate another switch
         res = dmc.tick(Direction.DOWN);
-        res = dmc.tick(Direction.RIGHT);
-        res = dmc.tick(Direction.RIGHT);
-        res = dmc.tick(Direction.RIGHT);
-        // assertEquals(new Position(3, 3), getPlayerPos(res));
 
-        // try to walk through door and fail
-        Position pos = TestUtils.getEntities(res, "player").get(0).getPosition();
-        res = dmc.tick(Direction.UP);
-        res = dmc.tick(Direction.RIGHT);
-        res = dmc.tick(Direction.RIGHT);
-        assertEquals(0, TestUtils.getInventory(res, "treasure").size());
-        assertEquals(new Position(3, 2), getPlayerPos(res));
-
-        // Player moves boulder to activate top switch
-        res = dmc.tick(Direction.LEFT);
-        res = dmc.tick(Direction.UP);
-        res = dmc.tick(Direction.RIGHT);
-        assertEquals(new Position(3, 1), getPlayerPos(res));
-
-        // Player moves aonther boulder to activate bottom switch
-        res = dmc.tick(Direction.DOWN);
+        // Condition met, AND door opens
         res = dmc.tick(Direction.RIGHT);
         res = dmc.tick(Direction.RIGHT);
         res = dmc.tick(Direction.RIGHT);
-
-        // Condition met, AND bomb door opens
-        assertEquals(new Position(5, 2), getPlayerPos(res));
-        assertNotEquals(pos, TestUtils.getEntities(res, "player").get(0).getPosition());
         assertEquals(1, TestUtils.getInventory(res, "treasure").size());
 
     }

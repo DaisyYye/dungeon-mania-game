@@ -10,11 +10,7 @@ import dungeonmania.map.GameMap;
 import dungeonmania.util.Position;
 
 public class SwitchDoor extends Entity implements LogicEntity, OverlappableEntity, Observer {
-    //Switch doors are always created as a logical entity, and can be opened when their logical condition is satisfied.
-    // They cannot be opened with a key. The door should only remain open as long as its condition
-    //for opening is still true.
-    private boolean activated; //using activated as open boolean we dont need it but
-                               // maybe for consistancy we can add it if we want
+    private boolean open = false;
     private LogicCondition logicCondition;
 
     private List<Conductor> subs = new ArrayList<>();
@@ -22,20 +18,19 @@ public class SwitchDoor extends Entity implements LogicEntity, OverlappableEntit
     public SwitchDoor(Position position, LogicCondition logic) {
         super(position.asLayer(Entity.DOOR_LAYER));
         setLogicCondition(logic);
-        activated = false;
+        open = false;
     }
 
     public void setLogicCondition(LogicCondition logic) {
         this.logicCondition = logic;
     }
 
-    //like regular doors but not
     @Override
     public boolean canMoveOnto(GameMap map, Entity entity) {
-        if (activated || entity instanceof Spider) {
+        if (open || entity instanceof Spider) {
             return true;
         }
-        return (entity instanceof Player && activated);
+        return (entity instanceof Player && open);
     }
 
     @Override
@@ -65,11 +60,15 @@ public class SwitchDoor extends Entity implements LogicEntity, OverlappableEntit
     }
 
     public boolean isActivated() {
-        return activated;
+        return open;
+    }
+
+    public void setActivated(boolean activated) {
+        this.open = activated;
     }
 
     @Override
     public void update(GameMap map) {
-        this.activated = logicCondition.updatedBooleanCondition(this, map);
+        this.open = logicCondition.updatedBooleanCondition(this, map);
     }
 }
