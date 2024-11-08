@@ -10,8 +10,6 @@ import dungeonmania.map.GameMap;
 import dungeonmania.util.Position;
 
 public class And implements LogicCondition {
-    //the entity is activated if all cardinally adjacent conductors are activated.
-    //Furthermore, there must be at least 2 cardinally adjacent conductor
     private int activeConductors = 0;
 
     public List<Conductor> findNeighbours(LogicEntity entity, GameMap map) {

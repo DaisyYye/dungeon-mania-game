@@ -82,22 +82,4 @@ public class Wire extends Conductor implements Observer {
         return subs;
     }
 
-    // @Override
-    // public void subscribe(Observer observer) {
-    //     observers.add(observer);
-    // }
-
-    // @Override
-    // public void unsubscribe(Observer observer) {
-    //     observers.remove(observer);
-    // }
-
-    // @Override
-    // public void notifyObservers(GameMap map) {
-    //     for (Observer observer : observers) {
-    //         if (isActivated()) {
-    //             observer.update(map);
-    //         }
-    //     }
-    // }
 }

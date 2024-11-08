@@ -10,12 +10,6 @@ import dungeonmania.map.GameMap;
 import dungeonmania.util.Position;
 
 public class CoAnd implements LogicCondition {
-    //the entity will only be activated if there are 2 or more cardinally adjacent activated conductors, which are
-    //all activated on the same tick, e.g.
-    //if a switch activates two wires that are both cardinally adjacent to a logical entity with
-    //the CO_AND condition, it should be activated
-    private int activeConductors = 0;
-
     public List<Conductor> findNeighbours(LogicEntity entity, GameMap map) {
         List<Conductor> allConductors = map.getEntities(Conductor.class);
         List<Conductor> adjConductors = new ArrayList<>();
