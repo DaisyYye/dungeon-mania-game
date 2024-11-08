@@ -59,6 +59,7 @@ public class SwitchDoor extends Entity implements LogicEntity, OverlappableEntit
         });
     }
 
+    @Override
     public boolean isActivated() {
         return open;
     }
