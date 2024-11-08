@@ -220,9 +220,13 @@ SwitchBomb acts the same as a normal bomb when it explodes.
 The observer pattern is used, where the conducting entities notifies their observer of logical entities. 
 The Strategy Pattern for logical rules uses the LogicalRule interface, implemented by the child of OR, AND, XOR, COAND. Similarly, the logical entity interface is implemented by Light Bulb, Switch Door and Bomb while the conducting abstract class is extended by switch and wire. 
 
+Multiple observers were used to update the activation signal. 
+    Wires observes Switch (ObserverSubject) to get its activation updates and sends it down the path of cardinally adjacent conductors. 
+    LightBulb, SwitchDoor and BombLogical observe all Conductors (both Wire and Switch implement the ObserverSubject interface) and checks the if the boolean condition is met every update. 
+
 **Changes after review**
 
-[Design review/Changes made]
+The method we use to assign a logic condition to a logic entity can more accuratly be described as Factory Pattern and not Strategy Pattern. We added a new factory class and moved that creation logic there and called it in entityfactory.java 
 
 **Test list**
 
