@@ -29,7 +29,7 @@ public class Xor implements LogicCondition {
     @Override
     public boolean updatedBooleanCondition(LogicEntity entity, GameMap map) {
         List<Conductor> cardinallyAdjacentEntities = findNeighbours(entity, map);
-
+        activeConductors = 0;
         for (Conductor e : cardinallyAdjacentEntities) {
             if (((Conductor) e).isActivated()) {
                 activeConductors++;

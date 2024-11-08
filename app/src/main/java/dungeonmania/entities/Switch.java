@@ -81,9 +81,10 @@ public class Switch extends Conductor implements OverlappableEntity {
     @Override
     public void onOverlap(GameMap map, Entity entity) {
         if (entity instanceof Boulder) {
-            setActivated(true);
+            int activationTick = map.getGame().getTick();
+            setActivated(true, activationTick);
             setActivationTick(map.getGame().getTick());
-            // activationTick = map.getGame().getTick(); // demeter? I hardly know her HEYOO
+
             for (Observer observer : getObservers()) {
                 observer.update(map);
             }
@@ -92,7 +93,8 @@ public class Switch extends Conductor implements OverlappableEntity {
 
     public void onMovedAway(GameMap map, Entity entity) {
         if (entity instanceof Boulder) {
-            setActivated(false);
+            int activationTick = map.getGame().getTick();
+            setActivated(false, activationTick);
         }
     }
 }

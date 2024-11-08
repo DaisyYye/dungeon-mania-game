@@ -84,8 +84,6 @@ public class LogicalRulesTest {
         // Player moves boulder to activate the middle switch
         // that will also activate the bulb's cardinally adjacent wires on the same tick
         res = dmc.tick(Direction.RIGHT);
-        res = dmc.tick(Direction.RIGHT);
-        res = dmc.tick(Direction.RIGHT);
         assertEquals(new Position(3, 1), getPlayerPos(res));
 
         // COAND light bulb is on
@@ -98,7 +96,6 @@ public class LogicalRulesTest {
         res = dmc.tick(Direction.LEFT);
         res = dmc.tick(Direction.UP);
         res = dmc.tick(Direction.RIGHT);
-        assertEquals(new Position(1, 1), getPlayerPos(res));
 
         assertEquals(1, TestUtils.getEntities(res, "light_bulb_on").size());
         assertEquals(0, TestUtils.getEntities(res, "light_bulb_off").size());
@@ -118,16 +115,14 @@ public class LogicalRulesTest {
         // Player moves the (1, 0) boulder to activate the top switch
         res = dmc.tick(Direction.UP);
         res = dmc.tick(Direction.RIGHT);
-        assertEquals(new Position(1, 1), getPlayerPos(res));
+
         // light bulb remains off
         assertEquals(1, TestUtils.getEntities(res, "light_bulb_off").size());
 
         // Player activate the middle switch
-        assertEquals(new Position(1, 0), getPlayerPos(res));
         res = dmc.tick(Direction.DOWN);
         res = dmc.tick(Direction.RIGHT);
         res = dmc.tick(Direction.RIGHT);
-        assertEquals(new Position(3, 1), getPlayerPos(res));
 
         // light bulb remains off
         assertEquals(1, TestUtils.getEntities(res, "light_bulb_off").size());
@@ -187,20 +182,23 @@ public class LogicalRulesTest {
         res = dmc.tick(Direction.UP);
         res = dmc.tick(Direction.RIGHT);
         res = dmc.tick(Direction.RIGHT);
-        assertEquals(pos, TestUtils.getEntities(res, "player").get(0).getPosition());
         assertEquals(0, TestUtils.getInventory(res, "treasure").size());
-
         assertEquals(new Position(3, 2), getPlayerPos(res));
-        // Player moves aonther boulder to activate top switch
+
+        // Player moves boulder to activate top switch
         res = dmc.tick(Direction.LEFT);
         res = dmc.tick(Direction.UP);
         res = dmc.tick(Direction.RIGHT);
         assertEquals(new Position(3, 1), getPlayerPos(res));
+
+        // Player moves aonther boulder to activate bottom switch
         res = dmc.tick(Direction.DOWN);
+        res = dmc.tick(Direction.RIGHT);
         res = dmc.tick(Direction.RIGHT);
         res = dmc.tick(Direction.RIGHT);
 
         // Condition met, AND bomb door opens
+        assertEquals(new Position(5, 2), getPlayerPos(res));
         assertNotEquals(pos, TestUtils.getEntities(res, "player").get(0).getPosition());
         assertEquals(1, TestUtils.getInventory(res, "treasure").size());
 

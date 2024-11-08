@@ -4,18 +4,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Observer;
 import java.util.PriorityQueue;
 import java.util.stream.Collectors;
-
-import javax.security.auth.Subject;
 
 import dungeonmania.Game;
 import dungeonmania.entities.Conductor;
 import dungeonmania.entities.Destroyable;
 import dungeonmania.entities.Entity;
 import dungeonmania.entities.LightBulb;
-import dungeonmania.entities.LogicEntity;
 import dungeonmania.entities.ObserverSubject;
 import dungeonmania.entities.OverlappableEntity;
 import dungeonmania.entities.Player;

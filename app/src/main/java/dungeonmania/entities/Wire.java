@@ -12,7 +12,22 @@ public class Wire extends Conductor implements Observer {
 
     public Wire(Position position) {
         super(position.asLayer(Entity.ITEM_LAYER));
-        setActivated(false);
+        setActivated(false, getActivationTick());
+    }
+
+    @Override
+    public void update(GameMap map) {
+        List<Conductor> adjConductors = findNeighbours(map);
+
+        for (Conductor c : adjConductors) {
+            if (c.isActivated() && !(this.isActivated())) {
+                setActivated(true, map.getGame().getTick());
+            }
+        }
+
+        for (Observer o : getObservers()) {
+            o.update(map);
+        }
     }
 
     public List<Conductor> findNeighbours(GameMap map) {
@@ -31,21 +46,6 @@ public class Wire extends Conductor implements Observer {
     @Override
     public boolean canMoveOnto(GameMap map, Entity entity) {
         return true;
-    }
-
-    @Override
-    public void update(GameMap map) {
-        List<Conductor> adjConductors = findNeighbours(map);
-
-        for (Conductor c : adjConductors) {
-            if (c.isActivated()) {
-                setActivated(true);
-            }
-        }
-
-        for (Observer o : getObservers()) {
-            o.update(map);
-        }
     }
 
     public void subscribeToAdj(GameMap map, Position p) {

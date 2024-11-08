@@ -34,7 +34,7 @@ public class And implements LogicCondition {
         if (cardinallyAdjacentEntities.size() < 2) {
             return false;
         }
-
+        activeConductors = 0;
         for (Conductor e : cardinallyAdjacentEntities) {
             if (e instanceof Conductor) {
                 if (((Conductor) e).isActivated()) {

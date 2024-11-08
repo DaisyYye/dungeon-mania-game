@@ -1,9 +1,7 @@
 package dungeonmania.entities.logicRules;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import dungeonmania.entities.Conductor;
 import dungeonmania.entities.Entity;
@@ -39,22 +37,19 @@ public class CoAnd implements LogicCondition {
             return false;
         }
 
-        Map<Integer, Integer> tickCount = new HashMap<>();
-
+        Integer commonTick = null;
         for (Conductor conductor : cardinallyAdjacentEntities) {
             if (conductor.isActivated()) {
-                int tick = conductor.getActivationTick();
-                tickCount.put(tick, tickCount.getOrDefault(tick, 0) + 1);
+                int activationTick = conductor.getActivationTick();
+                if (commonTick == null) {
+                    commonTick = activationTick;
+                } else if (commonTick != activationTick) {
+                    return false;
+                }
             }
         }
 
-        for (int count : tickCount.values()) {
-            if (count >= 2) {
-                return true;
-            }
-        }
-
-        return false;
+        return commonTick != null;
     }
 
 }

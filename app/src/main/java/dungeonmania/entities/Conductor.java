@@ -45,8 +45,9 @@ public abstract class Conductor extends Entity implements ObserverSubject {
         return activated;
     }
 
-    public void setActivated(boolean activated) {
+    public void setActivated(boolean activated, int activationTick) {
         this.activated = activated;
+        this.activationTick = activationTick;
     }
 
     public void setActivationTick(int activationTick) {

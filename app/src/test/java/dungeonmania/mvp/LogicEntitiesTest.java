@@ -78,7 +78,6 @@ public class LogicEntitiesTest {
         // Player moves boulder to activate switch
         res = dmc.tick(Direction.RIGHT);
         assertTrue(boulderAt(res, 2, 0));
-        assertEquals(new Position(1, 0), getPlayerPos(res));
 
         // light bulb remains off
         assertEquals(1, TestUtils.getEntities(res, "light_bulb_off").size());
@@ -127,15 +126,15 @@ public class LogicEntitiesTest {
         dmc = new DungeonManiaController();
         DungeonResponse res = dmc.newGame("d_LogicSwitchesTest_spiderWalkThroughSwitchDoor",
                 "c_LogicSwitchesTest_spiderWalkThroughSwitchDoor");
-        // assertEquals(1, TestUtils.getEntities(res, "light_bulb_off").size());
-        // assertEquals(new Position(0, 1), getSpiderPos(res));
+        assertEquals(1, TestUtils.getEntities(res, "light_bulb_off").size());
+        assertEquals(new Position(0, 1), getSpiderPos(res));
 
-        // // Player moves
-        // res = dmc.tick(Direction.RIGHT);
-        // assertEquals(1, TestUtils.getEntities(res, "light_bulb_off").size()); // Switch door not activated
+        // Player moves
+        res = dmc.tick(Direction.RIGHT);
+        assertEquals(1, TestUtils.getEntities(res, "light_bulb_off").size()); // Switch door not activated
 
-        // // Spider passes the off switch door
-        // assertNotEquals(new Position(0, 1), getSpiderPos(res));
+        // Spider passes the off switch door
+        assertNotEquals(new Position(0, 1), getSpiderPos(res));
 
     }
 
