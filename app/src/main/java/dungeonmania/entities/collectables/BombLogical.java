@@ -46,6 +46,7 @@ public class BombLogical extends Bomb implements LogicEntity {
         });
     }
 
+    @Override
     public boolean isActivated() {
         return activated;
     }
