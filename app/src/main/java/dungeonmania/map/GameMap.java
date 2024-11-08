@@ -50,17 +50,6 @@ public class GameMap {
     }
 
     private void initRegisterBombsAndSwitches() {
-        // List<Bomb> bombs = getEntities(Bomb.class);
-        // List<Switch> switchs = getEntities(Switch.class);
-        // for (Bomb b : bombs) {
-        //     for (Switch s : switchs) {
-        //         if (Position.isAdjacent(b.getPosition(), s.getPosition())) {
-        //             b.subscribe(s);
-        //             s.subscribe(b);
-        //         }
-        //     }
-        // }
-
         List<Bomb> bombs = getEntities(Bomb.class);
         List<Switch> switchs = getEntities(Switch.class);
         List<Wire> wires = getEntities(Wire.class);
@@ -358,7 +347,7 @@ public class GameMap {
             if (e instanceof ObserverSubject) {
                 ((ObserverSubject) e).notifyObservers(this);
             }
-            if (e instanceof dungeonmania.entities.Observer) {
+            if (e instanceof dungeonmania.entities.Observer && !(e instanceof Bomb)) {
                 ((dungeonmania.entities.Observer) e).update(this);
             }
         }
