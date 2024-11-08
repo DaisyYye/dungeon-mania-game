@@ -40,15 +40,16 @@ State Pattern is used for player state, where the three child states of base, in
 ### (c) Inheritance Design
 
 https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/7
+https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/22
 
 > i. List one design principle that is violated by collectable objects based on the description above. Briefly justify your answer.
 
 The Liskov Substitution Principle (LSP) in OOP states that objects of a superclass should be able to be replaced with objects of a subclass without affecting the correctness of the program.
-Items like Wood and Treasure violate LSP as they inherited durability and ability buff methods from InventoryItem when they were not used and methods like applyBuff() and getDurability() don’t make sense for the intended purpose.
+Items like Wood and Treasure violate LSP as they inherited durability and ability buff methods from InventoryItem when they were not used and methods like applyBuff() and getDurability() don’t make sense for the intended purpose. This problem further extended to Key, Bomb and Arrow.
 
 > ii. Refactor the inheritance structure of the code, and in the process remove the design principle violation you identified.
 
-To fix this, the logic from InventoryItem is moved into a new BattleItems interface. All items used in battle such as Sword, Bow, Shield and Potion implement this interface to inherit the durability and ability buff methods.
+We these methods were only used when the player was in battle and only a few inventory items (Sword, Bow, Shield and Potion) made use of these methods. To fix this, the logic from InventoryItem is moved into a new BattleItems interface. All items used in battle such as Sword, Bow, Shield and Potion implement this interface to inherit the durability and ability buff methods. Now, only the InventoryItems that use applyBuff() and getDurability() inherit it separately from the other InventoryItems, removing the LSP violation of the inheritance design. 
 
 ### (d) More Code Smells
 
@@ -69,11 +70,17 @@ https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-
 
 > i. Do you think the design is of good quality here? Do you think it complies with the open-closed principle? Do you think the design should be changed?
 
-The quality is poor due to the code smell from a large number of switch statements on the type field to determine which goal logic to use. This violates the Open-Closed Principle (OCP) because adding new goal types (e.g., "killEnemies" or "collectArtifacts") requires finding all switch code and then modifying them, which is against the OOP principle that software should be open for extension but closed for modification. Instead, the long class of Goal should be extracted into separate logic classes with the factory method.
+The quality is poor due to the code smell from a large number of switch statements on the type field to determine which goal logic to use. This violates the Open-Closed Principle (OCP) because adding new goal types (e.g., "killEnemies" or "collectArtifacts") requires finding all switch code and then modifying them, which is against the OOP principle that software should be open for extension but closed for modification. Instead, the long class of Goal should be extracted into separate concrete logic classes with the factory method.
 
 > ii. If you think the design is sufficient as it is, justify your decision. If you think the answer is no, pick a suitable Design Pattern that would improve the quality of the code and refactor the code accordingly.
+
 “As a rule of thumb, when you see switch you should think of polymorphism to refactor it.”
-Factory Pattern is used to refactor GoalFactory and Goal in /goals. /goals/concreteGoals is also added. Concrete classes for the different types of Goals to be created in are built, extending off of Goal.java. The factory pattern in GoalFactory.java is also refactored to create the new goals and return them.
+
+Factory Pattern was used to refactor GoalFactory and Goal in /goals. All the switch statements in achieved(Game game) and toString(Game game) from Goal.java were removed and placed into seperate concrete classes in /goals/concreteGoals which extended from Goal.java and implemented those now abstract methods. All of the variables and constructors were moved to their respective concrete class. 
+
+The factory pattern in GoalFactory.java is refactored to create the new goals calling their concrete class and return them.
+
+This design now complies with the open-closed principle. If we wanted to add a new goal e.g. enemy_goal we would create a new concrete class and then append it to the factory pattern in GoalFactory.java. We can now extend the design if desired without modifying any existing concrete classes. 
 
 
 ### (f) Open Refactoring
@@ -94,9 +101,11 @@ I removed the 2 depreciated translate methods and replaced them by using setPosi
 To fix the code smell of Long Class and Switch Statements, I extracted the logics of building inventories using Factory Pattern.
 
 [Merge Request 5]https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/9
+
 Refactored the factory pattern in EntityFactory.java. I created new build methods for sword, bomb, invisibility potion, etc, removed that code from the constructEntity switch statement and then called the respective build methods for simplicity and to abide by the open-closed principle.
 
 [Merge Request 6] https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/10
+
 Refactored a law of demeter violation on entityfactory.java and added necessary method in GameMap.java.
 
 [Merge Request 7]https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/12
@@ -134,7 +143,9 @@ Enemies defeated is during a battle between the player and the enemy and it coun
 
 **Design**
 
-Added Enemy Goals to the factory pattern in GoalFactory to create the goal and extend it to work for composite goals. Added functions in game.java and player.java to determine if any spawners are present and count the amount of enemies that the player has defeated and return that information from game to EnemyGoal.java.
+Added Enemy Goals to the factory pattern in GoalFactory to create the goal.
+Added functions in game.java and player.java getEnemiesDefeatedCount() which called getEnemiesDefeatedCount() in player and spawnersPresent() to determine if any spawners are present and count the amount of enemies that the player has defeated and return that information from game to EnemyGoal.java.
+Factory Pattern and design of composite goals OR and AND naturally extended to use new Enemy Goal concrete class. 
 
 **Changes after review**
 
@@ -206,7 +217,8 @@ SwitchDoor cannot be opened by SunStone as logical entities only interact with l
 SwitchBomb acts the same as a normal bomb when it explodes. 
 
 **Design**
-The observer pattern is used, where the conducting entities notifies their observer of logical entities. The Strategy Pattern for logical rules uses the LogicalRule interface, implemented by the child of OR, AND, XOR, COAND. Similarly, the logical entity interface is implemented by Light Bulb, Switch Door and Bomb while the conducting abstract class is extended by switch and wire. 
+The observer pattern is used, where the conducting entities notifies their observer of logical entities. 
+The Strategy Pattern for logical rules uses the LogicalRule interface, implemented by the child of OR, AND, XOR, COAND. Similarly, the logical entity interface is implemented by Light Bulb, Switch Door and Bomb while the conducting abstract class is extended by switch and wire. 
 
 **Changes after review**
 
