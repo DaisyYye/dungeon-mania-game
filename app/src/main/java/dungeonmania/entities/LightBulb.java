@@ -17,7 +17,7 @@ public class LightBulb extends Entity implements LogicEntity, Observer {
     public LightBulb(Position position, LogicCondition logic) {
         super(position.asLayer(Entity.ITEM_LAYER));
         setLogicCondition(logic);
-        activated = false; // light bulbs always created off
+        activated = false;
     }
 
     public void setLogicCondition(LogicCondition logic) {
@@ -25,7 +25,6 @@ public class LightBulb extends Entity implements LogicEntity, Observer {
     }
 
     public boolean isActivated() {
-        System.err.println("dfs");
         return activated;
     }
 
