@@ -209,7 +209,7 @@ Test building a shield with Treasuer preferred before sunstone
 
 ### (f) Logic Switches
 
-[Links to your merge requests](/put/links/here)
+https://nw-syd-gitlab.cseunsw.tech/COMP2511/24T3/teams/W15A_IBIS/assignment-ii/-/merge_requests/29
 
 **Assumptions**
 
