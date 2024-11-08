@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import dungeonmania.entities.Conductor;
 import dungeonmania.entities.Entity;
 import dungeonmania.entities.Observer;
 import dungeonmania.entities.Player;
@@ -22,7 +23,7 @@ public class Bomb extends InventoryItem implements Observer {
     private int radius;
     private BombState state;
 
-    private List<Switch> subs = new ArrayList<>();
+    private List<Conductor> subs = new ArrayList<>();
 
     public Bomb(Position position, int radius) {
         super(position);
@@ -30,7 +31,7 @@ public class Bomb extends InventoryItem implements Observer {
         this.radius = radius;
     }
 
-    public void subscribe(Switch s) {
+    public void subscribe(Conductor s) {
         this.subs.add(s);
     }
 
@@ -38,7 +39,7 @@ public class Bomb extends InventoryItem implements Observer {
     public void onOverlap(GameMap map, Entity entity) {
         if (state instanceof BombSpawnedState) {
             if (entity instanceof Player && ((Player) entity).pickUp(this)) {
-                getSubscribers().forEach(s -> s.unsubscribe(this));
+                getSubscribers().forEach(s -> (s).unsubscribe(this));
                 map.destroyEntity(this);
                 setState(new BombInventoryState(this));
             }
@@ -63,7 +64,7 @@ public class Bomb extends InventoryItem implements Observer {
         });
     }
 
-    public List<Switch> getSubscribers() {
+    public List<Conductor> getSubscribers() {
         return subs;
     }
 
@@ -85,5 +86,4 @@ public class Bomb extends InventoryItem implements Observer {
     public void update(GameMap map) {
         activate(map);
     }
-
 }

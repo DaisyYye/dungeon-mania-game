@@ -7,6 +7,11 @@ import dungeonmania.entities.buildables.Sceptre;
 import dungeonmania.entities.buildables.Shield;
 import dungeonmania.entities.collectables.*;
 import dungeonmania.entities.enemies.*;
+import dungeonmania.entities.logicRules.And;
+import dungeonmania.entities.logicRules.CoAnd;
+import dungeonmania.entities.logicRules.LogicCondition;
+import dungeonmania.entities.logicRules.Or;
+import dungeonmania.entities.logicRules.Xor;
 import dungeonmania.map.GameMap;
 import dungeonmania.entities.collectables.potions.InvincibilityPotion;
 import dungeonmania.entities.collectables.potions.InvisibilityPotion;
@@ -130,9 +135,15 @@ public class EntityFactory {
         return new Sword(pos, swordAttack, swordDurability);
     }
 
-    public Bomb buildBomb(Position pos) {
+    public Bomb buildBomb(Position pos, JSONObject jsonEntity) {
         int bombRadius = config.optInt("bomb_radius", Bomb.DEFAULT_RADIUS);
-        return new Bomb(pos, bombRadius);
+        String logic = (jsonEntity.optString("logic", null));
+
+        if (logic != null) {
+            return new BombLogical(pos, bombRadius, findLogicCondition(logic));
+        } else {
+            return new Bomb(pos, bombRadius);
+        }
     }
 
     public InvincibilityPotion buildInvincibilityPotion(Position pos) {
@@ -156,6 +167,27 @@ public class EntityFactory {
         int attack = config.optInt("midnight_armour_attack");
         int defense = config.optInt("midnight_armour_defence");
         return new MidnightArmour(attack, defense);
+    }
+
+    public LightBulb buildLightBulb(Position pos, String logic) {
+        return new LightBulb(pos, findLogicCondition(logic));
+    }
+
+    public SwitchDoor buildSwitchDoor(Position pos, String logic) {
+        return new SwitchDoor(pos, findLogicCondition(logic));
+    }
+
+    public LogicCondition findLogicCondition(String logic) {
+        if (logic.equals("and")) {
+            return new And();
+        } else if (logic.equals("or")) {
+            return new Or();
+        } else if (logic.equals("xor")) {
+            return new Xor();
+        } else if (logic.equals("co_and")) {
+            return new CoAnd();
+        }
+        return null;
     }
 
     private Entity constructEntity(JSONObject jsonEntity, JSONObject config) {
@@ -185,7 +217,7 @@ public class EntityFactory {
         case "arrow":
             return new Arrow(pos);
         case "bomb":
-            return buildBomb(pos);
+            return buildBomb(pos, jsonEntity);
         case "invisibility_potion":
             return buildInvisibilityPotion(pos);
         case "invincibility_potion":
@@ -206,6 +238,12 @@ public class EntityFactory {
             return buildSceptre();
         case "midnight_armour":
             return buildMidnightArmour();
+        case "light_bulb_off":
+            return buildLightBulb(pos, jsonEntity.getString("logic"));
+        case "wire":
+            return new Wire(pos);
+        case "switch_door":
+            return buildSwitchDoor(pos, jsonEntity.optString("logic", null));
         default:
             throw new IllegalArgumentException(
                     String.format("Failed to recognise '%s' entity in EntityFactory", jsonEntity.getString("type")));
