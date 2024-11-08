@@ -37,6 +37,7 @@ public class LightBulb extends Entity implements LogicEntity, Observer {
         return subs;
     }
 
+    @Override
     public void subscribeToAdj(GameMap map, Position p) {
         List<Position> adjPosList = getPosition().getCardinallyAdjacentPositions();
         adjPosList.stream().forEach(node -> {

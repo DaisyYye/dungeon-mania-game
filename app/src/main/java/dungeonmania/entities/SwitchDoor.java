@@ -48,6 +48,7 @@ public class SwitchDoor extends Entity implements LogicEntity, OverlappableEntit
         return subs;
     }
 
+    @Override
     public void subscribeToAdj(GameMap map, Position p) {
         List<Position> adjPosList = getPosition().getCardinallyAdjacentPositions();
         adjPosList.stream().forEach(node -> {
