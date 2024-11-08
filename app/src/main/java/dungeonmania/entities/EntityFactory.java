@@ -16,6 +16,7 @@ import dungeonmania.map.GameMap;
 import dungeonmania.entities.collectables.potions.InvincibilityPotion;
 import dungeonmania.entities.collectables.potions.InvisibilityPotion;
 import dungeonmania.util.Position;
+import dungeonmania.entities.BooleanFactory;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -140,7 +141,8 @@ public class EntityFactory {
         String logic = (jsonEntity.optString("logic", null));
 
         if (logic != null) {
-            return new BombLogical(pos, bombRadius, findLogicCondition(logic));
+            BooleanFactory f = new BooleanFactory(jsonEntity);
+            return new BombLogical(pos, bombRadius, f.createBoolean());
         } else {
             return new Bomb(pos, bombRadius);
         }
@@ -169,25 +171,14 @@ public class EntityFactory {
         return new MidnightArmour(attack, defense);
     }
 
-    public LightBulb buildLightBulb(Position pos, String logic) {
-        return new LightBulb(pos, findLogicCondition(logic));
+    public LightBulb buildLightBulb(Position pos, JSONObject jsonEntity) {
+        BooleanFactory f = new BooleanFactory(jsonEntity);
+        return new LightBulb(pos, f.createBoolean());
     }
 
-    public SwitchDoor buildSwitchDoor(Position pos, String logic) {
-        return new SwitchDoor(pos, findLogicCondition(logic));
-    }
-
-    public LogicCondition findLogicCondition(String logic) {
-        if (logic.equals("and")) {
-            return new And();
-        } else if (logic.equals("or")) {
-            return new Or();
-        } else if (logic.equals("xor")) {
-            return new Xor();
-        } else if (logic.equals("co_and")) {
-            return new CoAnd();
-        }
-        return null;
+    public SwitchDoor buildSwitchDoor(Position pos, JSONObject jsonEntity) {
+        BooleanFactory f = new BooleanFactory(jsonEntity);
+        return new SwitchDoor(pos, f.createBoolean());
     }
 
     private Entity constructEntity(JSONObject jsonEntity, JSONObject config) {
@@ -239,11 +230,11 @@ public class EntityFactory {
         case "midnight_armour":
             return buildMidnightArmour();
         case "light_bulb_off":
-            return buildLightBulb(pos, jsonEntity.getString("logic"));
+            return buildLightBulb(pos, jsonEntity);
         case "wire":
             return new Wire(pos);
         case "switch_door":
-            return buildSwitchDoor(pos, jsonEntity.optString("logic", null));
+            return buildSwitchDoor(pos, jsonEntity);
         default:
             throw new IllegalArgumentException(
                     String.format("Failed to recognise '%s' entity in EntityFactory", jsonEntity.getString("type")));
