@@ -139,7 +139,6 @@ public class EntityFactory {
         int bombRadius = config.optInt("bomb_radius", Bomb.DEFAULT_RADIUS);
         String logic = (jsonEntity.optString("logic", null));
 
-        // accounting for logic field and make a logical bomb
         if (logic != null) {
             return new BombLogical(pos, bombRadius, findLogicCondition(logic));
         } else {

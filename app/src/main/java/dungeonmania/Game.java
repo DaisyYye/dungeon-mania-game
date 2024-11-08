@@ -164,7 +164,6 @@ public class Game {
             sceptre.tick(this);
         }
 
-        //add tick stuff here?
         updateAllObservers();
 
         isInTick = false;

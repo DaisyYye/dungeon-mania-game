@@ -8,6 +8,7 @@ import dungeonmania.entities.Entity;
 import dungeonmania.entities.LightBulb;
 import dungeonmania.entities.Portal;
 import dungeonmania.entities.SwitchDoor;
+import dungeonmania.entities.collectables.BombLogical;
 
 public class NameConverter {
     public static String toSnakeCase(Entity entity) {
@@ -21,13 +22,15 @@ public class NameConverter {
             return nameBasic + open;
         }
 
-        // also for switch doors?? unsure
         if (entity instanceof SwitchDoor) {
             String open = ((SwitchDoor) entity).isActivated() ? "_open" : "";
             return nameBasic + open;
         }
 
-        // to represent light_bulb_off and light_bulb_on
+        if (entity instanceof BombLogical) {
+            return "bomb";
+        }
+
         if (entity instanceof LightBulb) {
             String on = ((LightBulb) entity).isActivated() ? "light_bulb_on" : "light_bulb_off";
             return on;

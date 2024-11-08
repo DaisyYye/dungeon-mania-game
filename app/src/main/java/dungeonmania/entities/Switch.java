@@ -30,6 +30,10 @@ public class Switch extends Conductor implements OverlappableEntity {
         if (entity instanceof Boulder) {
             int activationTick = map.getGame().getTick();
             setActivated(false, activationTick);
+
+            for (Observer observer : getObservers()) {
+                observer.update(map);
+            }
         }
     }
 }
