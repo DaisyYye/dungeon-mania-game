@@ -35,12 +35,10 @@ public abstract class Conductor extends Entity implements ObserverSubject {
         }
     }
 
-    // for coand
     public int getActivationTick() {
         return activationTick;
     }
 
-    // conductors go active
     public boolean isActivated() {
         return activated;
     }
@@ -57,9 +55,4 @@ public abstract class Conductor extends Entity implements ObserverSubject {
     public List<Observer> getObservers() {
         return observers;
     }
-
-    // public void setObservers(List<Observer> observers) {
-    //     this.observers = observers;
-    // }
-
 }

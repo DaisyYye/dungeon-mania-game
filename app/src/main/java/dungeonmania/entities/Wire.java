@@ -9,25 +9,48 @@ import dungeonmania.util.Position;
 
 public class Wire extends Conductor implements Observer {
     private List<Conductor> subs = new ArrayList<>();
-    private Wire nextWire;
+    private boolean switchOn;
 
     public Wire(Position position) {
         super(position.asLayer(Entity.ITEM_LAYER));
         setActivated(false, getActivationTick());
+        this.switchOn = false;
     }
 
     @Override
     public void update(GameMap map) {
         List<Conductor> adjConductors = findNeighbours(map);
+        List<Switch> adjSwitchs = findNeighbours(map).stream().filter(Switch.class::isInstance).map(Switch.class::cast)
+                .filter(x -> x.isActivated()).toList();
+
+        // updateWireLine(map);
+        // for (Switch s : adjSwitchs) {
+        //     for (Conductor c : adjConductors) {
+        //         if (c.isActivated() && !(this.isActivated()) && c != this) {
+        //             switchOn = true;
+        //         }
+        //     }
+        // }
 
         for (Conductor c : adjConductors) {
-            if (c.isActivated() && !(this.isActivated())) {
+            if (c.isActivated() && !(this.isActivated()) && c != this) {
                 setActivated(true, map.getGame().getTick());
             }
         }
 
         for (Observer o : getObservers()) {
             o.update(map);
+        }
+    }
+
+    public void updateWireLine(GameMap map) {
+        List<Wire> adjConductors = findNeighbours(map).stream().filter(Wire.class::isInstance).map(Wire.class::cast)
+                .toList();
+
+        for (Wire c : adjConductors) {
+            if (c.isActivated() && !(this.isActivated()) && c != this) {
+                setActivated(true, map.getGame().getTick());
+            }
         }
     }
 
@@ -42,20 +65,6 @@ public class Wire extends Conductor implements Observer {
         }
 
         return adjConductors;
-    }
-
-    public void findNextWire(GameMap map) {
-        List<Conductor> adj = findNeighbours(map);
-        for (Conductor c : adj) {
-            if (c instanceof Wire && c != this) {
-                this.nextWire = ((Wire) c);
-                break;
-            }
-        }
-    }
-
-    public void setNextWire(Wire next) {
-        this.nextWire = next;
     }
 
     @Override
@@ -81,23 +90,4 @@ public class Wire extends Conductor implements Observer {
     public List<Conductor> getSubscribers() {
         return subs;
     }
-
-    // @Override
-    // public void subscribe(Observer observer) {
-    //     observers.add(observer);
-    // }
-
-    // @Override
-    // public void unsubscribe(Observer observer) {
-    //     observers.remove(observer);
-    // }
-
-    // @Override
-    // public void notifyObservers(GameMap map) {
-    //     for (Observer observer : observers) {
-    //         if (isActivated()) {
-    //             observer.update(map);
-    //         }
-    //     }
-    // }
 }

@@ -1,6 +1,7 @@
 package dungeonmania.mvp;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -40,7 +41,7 @@ public class LogicEntitiesTest {
         res = dmc.tick(Direction.DOWN);
         res = dmc.tick(Direction.DOWN);
 
-        // res = dmc.tick(Direction.RIGHT);
+        assertFalse(boulderAt(res, 2, 0));
 
         // light bulb is off
         assertEquals(1, TestUtils.getEntities(res, "light_bulb_off").size());

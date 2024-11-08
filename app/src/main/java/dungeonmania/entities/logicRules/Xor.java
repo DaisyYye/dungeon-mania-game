@@ -10,7 +10,6 @@ import dungeonmania.map.GameMap;
 import dungeonmania.util.Position;
 
 public class Xor implements LogicCondition {
-    //the entity will be activated if there is 1 and only 1 cardinally adjacent activated conductor
     private int activeConductors = 0;
 
     public List<Conductor> findNeighbours(LogicEntity entity, GameMap map) {
@@ -37,7 +36,5 @@ public class Xor implements LogicCondition {
         }
 
         return activeConductors == 1;
-        // return cardinallyAdjacentEntities.stream().filter(x -> x.equals(Conductor.class))
-        //         .filter(x -> ((LogicEntity) x).isActivated()).toList().size() == 1;
     }
 }

@@ -138,7 +138,6 @@ public class LogicalRulesTest {
 
         // Player moves boulder to activate switch 1
         res = dmc.tick(Direction.RIGHT);
-        // assertEquals(new Position(3, 1), getPlayerPos(res));
 
         // AND bomb didnt explode
         assertEquals(1, TestUtils.getEntities(res, "bomb").size());
@@ -149,7 +148,6 @@ public class LogicalRulesTest {
         res = dmc.tick(Direction.LEFT);
         res = dmc.tick(Direction.DOWN);
         res = dmc.tick(Direction.RIGHT);
-        // assertEquals(new Position(3, 2), getPlayerPos(res));
 
         // Condition met, AND bomb explode
         assertEquals(0, TestUtils.getEntities(res, "bomb").size());
