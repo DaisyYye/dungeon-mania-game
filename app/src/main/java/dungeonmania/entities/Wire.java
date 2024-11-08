@@ -9,6 +9,7 @@ import dungeonmania.util.Position;
 
 public class Wire extends Conductor implements Observer {
     private List<Conductor> subs = new ArrayList<>();
+    private Wire nextWire;
 
     public Wire(Position position) {
         super(position.asLayer(Entity.ITEM_LAYER));
@@ -41,6 +42,20 @@ public class Wire extends Conductor implements Observer {
         }
 
         return adjConductors;
+    }
+
+    public void findNextWire(GameMap map) {
+        List<Conductor> adj = findNeighbours(map);
+        for (Conductor c : adj) {
+            if (c instanceof Wire && c != this) {
+                this.nextWire = ((Wire) c);
+                break;
+            }
+        }
+    }
+
+    public void setNextWire(Wire next) {
+        this.nextWire = next;
     }
 
     @Override
