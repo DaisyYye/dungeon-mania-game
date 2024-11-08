@@ -228,6 +228,8 @@ Multiple observers were used to update the activation signal.
 
 We noticed that our LogicEntity interface was empty and that all our logical entities implemented a common isActivated() function so we extracted it into the interface. We chose to not implement that into Conductor, even though it has that common method, Conductors have seperatly defined activation behaviour that we chose to leave seperate for simplicity.  
 
+We also noticed an error in our Conductor updates -> wire was unintentionally powering itself so we used recursion to have a switch power a wire and have the activation signal travel through the wire.
+
 **Test list**
 
 [Test List]
